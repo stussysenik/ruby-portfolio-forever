@@ -1,0 +1,13 @@
+<div class="max-w-3xl mx-auto px-6 py-12">
+  <h1 class="text-4xl font-light mb-8 tracking-tight">Blog</h1>
+  <div class="space-y-8">
+    <% @posts.each do |post| %>
+      <article class="group">
+        <%= link_to post_path(post), class: "block" do %>
+          <h2 class="text-xl font-normal mb-2 group-hover:text-[var(--accent-green)] transition-colors duration-200"><%= post.title %></h2>
+          <time class="text-sm opacity-60"><%= post.created_at.strftime('%b %d, %Y') %></time>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+</div>

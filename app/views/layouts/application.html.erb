@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Ruby Portfolio Forever" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ruby Portfolio Forever">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag 'application' %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body>
+    <nav class="max-w-5xl mx-auto px-6 py-6 flex items-center justify-between text-sm">
+      <%= link_to 'Portfolio', root_path, class: 'font-medium tracking-wide hover:text-[var(--accent-green)] transition-colors' %>
+      <div class="flex gap-6">
+        <%= link_to 'Blog', posts_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'Admin', admin_posts_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+      </div>
+    </nav>
+    <main>
+      <%= yield %>
+    </main>
+  </body>
+</html>

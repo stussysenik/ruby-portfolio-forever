@@ -1,0 +1,15 @@
+<%= form_with model: [:admin, post], class: 'space-y-4' do |f| %>
+  <% if post.errors.any? %>
+    <div class="text-red-400 text-sm"><%= post.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <%= f.text_field :title, placeholder: 'Title', class: 'w-full bg-white/5 border border-white/10 rounded px-4 py-2 focus:outline-none focus:border-[var(--accent-green)]' %>
+  <%= f.text_area :body, placeholder: 'Body', rows: 10, class: 'w-full bg-white/5 border border-white/10 rounded px-4 py-2 focus:outline-none focus:border-[var(--accent-green)]' %>
+  <label class="flex items-center gap-2 text-sm">
+    <%= f.check_box :published, class: 'accent-[var(--accent-green)]' %>
+    Published
+  </label>
+  <div class="flex gap-3">
+    <%= f.submit 'Save', class: 'px-4 py-2 bg-[var(--accent-green)] text-[var(--body-bg)] text-sm font-medium rounded hover:brightness-110 transition cursor-pointer' %>
+    <%= link_to 'Cancel', admin_posts_path, class: 'px-4 py-2 text-sm opacity-60 hover:opacity-100 transition' %>
+  </div>
+<% end %>

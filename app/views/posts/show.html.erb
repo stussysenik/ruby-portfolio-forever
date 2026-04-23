@@ -1,0 +1,8 @@
+<article class="max-w-3xl mx-auto px-6 py-12">
+  <h1 class="text-4xl font-light mb-4 tracking-tight"><%= @post.title %></h1>
+  <time class="text-sm opacity-60 mb-8 block"><%= @post.created_at.strftime('%b %d, %Y') %></time>
+  <div class="prose prose-invert prose-lg max-w-none">
+    <%= simple_format @post.body %>
+  </div>
+  <%= link_to '← Back', posts_path, class: 'mt-12 inline-block text-sm hover:text-[var(--accent-green)] transition-colors' %>
+</article>

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --body-bg: #00001a;
+  --body-fg: #e0e0e0;
+  --accent-green: #39ff14;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--body-bg);
+  color: var(--body-fg);
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input, textarea {
+  color: var(--body-fg);
+}
+
+.prose p {
+  margin-bottom: 1.25em;
+  line-height: 1.75;
+}
