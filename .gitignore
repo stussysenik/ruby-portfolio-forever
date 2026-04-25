@@ -38,3 +38,7 @@
 !/app/assets/builds/.keep
 
 /node_modules
+
+# Ignore temporary screenshots and test artifacts
+/tmp_*.png
+/test-results
