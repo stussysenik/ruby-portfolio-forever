@@ -1,0 +1,45 @@
+<% content_for :title, "Manage Skills — Admin" %>
+
+<div class="max-w-6xl mx-auto px-6 py-8">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-light">Skills</h1>
+    <%= link_to 'New Skill', new_admin_skill_path, class: 'px-4 py-2 bg-[var(--accent-green)] text-black text-sm font-medium rounded-lg hover:brightness-110 transition-all' %>
+  </div>
+
+  <div class="border border-white/10 rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-white/10 text-left opacity-50">
+          <th class="p-4 font-medium">Name</th>
+          <th class="p-4 font-medium">Category</th>
+          <th class="p-4 font-medium">Proficiency</th>
+          <th class="p-4 font-medium">Years</th>
+          <th class="p-4 font-medium text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @skills.each do |skill| %>
+          <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+            <td class="p-4 font-medium"><%= skill.name %></td>
+            <td class="p-4">
+              <span class="px-2 py-0.5 text-xs rounded-full border border-white/10 opacity-70 capitalize"><%= skill.category %></span>
+            </td>
+            <td class="p-4">
+              <div class="flex items-center gap-2">
+                <div class="w-20 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full bg-[var(--accent-green)] rounded-full" style="width: <%= (skill.proficiency * 100).to_i %>"></div>
+                </div>
+                <span class="text-xs opacity-50 font-mono"><%= (skill.proficiency * 100).to_i %>%</span>
+              </div>
+            </td>
+            <td class="p-4 opacity-60 font-mono text-xs"><%= skill.years_used %></td>
+            <td class="p-4 text-right">
+              <%= link_to 'Edit', edit_admin_skill_path(skill), class: 'text-sm opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors mr-4' %>
+              <%= button_to 'Delete', admin_skill_path(skill), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: 'text-sm opacity-40 hover:opacity-100 hover:text-red-400 transition-colors bg-transparent border-none cursor-pointer inline' %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

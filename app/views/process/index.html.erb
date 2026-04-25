@@ -1,0 +1,43 @@
+<% content_for :title, "Process — Stüssy Senik" %>
+
+<section class="max-w-4xl mx-auto px-6 py-16 md:py-24">
+  <div class="mb-16">
+    <h1 class="text-4xl md:text-5xl font-light tracking-tight mb-4">Process</h1>
+    <p class="text-lg opacity-60 max-w-xl">How ideas become reality. A disciplined approach to creative engineering.</p>
+  </div>
+
+  <div class="space-y-16">
+    <% @steps.each_with_index do |step, index| %>
+      <div class="grid md:grid-cols-2 gap-8 items-center <%= index % 2 == 1 ? 'md:flex-row-reverse' : '' %>">
+        <div class="order-2 <%= index % 2 == 1 ? 'md:order-1' : 'md:order-2' %>">
+          <div class="font-mono text-xs opacity-30 leading-none whitespace-pre"><%= step[:ascii] %></div>
+        </div>
+        <div class="order-1 <%= index % 2 == 1 ? 'md:order-2' : 'md:order-1' %>">
+          <div class="flex items-baseline gap-4 mb-4">
+            <span class="text-4xl font-light text-[var(--accent-green)] opacity-50"><%= step[:number] %></span>
+            <div class="h-px flex-1 bg-white/10"></div>
+          </div>
+          <h2 class="text-2xl font-medium mb-4"><%= step[:title] %></h2>
+          <p class="text-base opacity-70 leading-relaxed"><%= step[:description] %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-24 pt-12 border-t border-white/10">
+    <div class="grid md:grid-cols-3 gap-8 text-center">
+      <div>
+        <div class="text-3xl font-light text-[var(--accent-green)] mb-2">8+</div>
+        <p class="text-sm opacity-50">Years of experience</p>
+      </div>
+      <div>
+        <div class="text-3xl font-light text-[var(--accent-green)] mb-2">4</div>
+        <p class="text-sm opacity-50">Languages spoken</p>
+      </div>
+      <div>
+        <div class="text-3xl font-light text-[var(--accent-green)] mb-2">∞</div>
+        <p class="text-sm opacity-50">Curiosity driven</p>
+      </div>
+    </div>
+  </div>
+</section>

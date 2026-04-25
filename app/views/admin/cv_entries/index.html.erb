@@ -1,0 +1,38 @@
+<% content_for :title, "Manage CV — Admin" %>
+
+<div class="max-w-6xl mx-auto px-6 py-8">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-light">CV Entries</h1>
+    <%= link_to 'New Entry', new_admin_cv_entry_path, class: 'px-4 py-2 bg-[var(--accent-green)] text-black text-sm font-medium rounded-lg hover:brightness-110 transition-all' %>
+  </div>
+
+  <div class="border border-white/10 rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-white/10 text-left opacity-50">
+          <th class="p-4 font-medium">Title</th>
+          <th class="p-4 font-medium">Type</th>
+          <th class="p-4 font-medium">Organization</th>
+          <th class="p-4 font-medium">Period</th>
+          <th class="p-4 font-medium text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @cv_entries.each do |entry| %>
+          <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+            <td class="p-4 font-medium"><%= entry.title %></td>
+            <td class="p-4">
+              <span class="px-2 py-0.5 text-xs rounded-full border border-white/10 opacity-70 capitalize"><%= entry.entry_type %></span>
+            </td>
+            <td class="p-4 opacity-60"><%= entry.organization %></td>
+            <td class="p-4 opacity-60 font-mono text-xs"><%= entry.start_date %> — <%= entry.end_date %></td>
+            <td class="p-4 text-right">
+              <%= link_to 'Edit', edit_admin_cv_entry_path(entry), class: 'text-sm opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors mr-4' %>
+              <%= button_to 'Delete', admin_cv_entry_path(entry), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: 'text-sm opacity-40 hover:opacity-100 hover:text-red-400 transition-colors bg-transparent border-none cursor-pointer inline' %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

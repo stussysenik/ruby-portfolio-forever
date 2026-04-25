@@ -1,7 +1,40 @@
-<div class="max-w-4xl mx-auto px-6 py-12" id="admin-app" data-posts='<%= @posts.to_json %>'>
+<% content_for :title, "Manage Posts — Admin" %>
+
+<div class="max-w-6xl mx-auto px-6 py-8">
   <div class="flex items-center justify-between mb-8">
-    <h1 class="text-2xl font-light">Admin</h1>
-    <%= link_to 'New Post', new_admin_post_path, class: 'px-4 py-2 bg-[var(--accent-green)] text-[var(--body-bg)] text-sm font-medium rounded hover:brightness-110 transition' %>
+    <h1 class="text-2xl font-light">Posts</h1>
+    <%= link_to 'New Post', new_admin_post_path, class: 'px-4 py-2 bg-[var(--accent-green)] text-black text-sm font-medium rounded-lg hover:brightness-110 transition-all' %>
   </div>
-  <div id="admin-root"></div>
+
+  <div class="border border-white/10 rounded-xl overflow-hidden">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-white/10 text-left opacity-50">
+          <th class="p-4 font-medium">Title</th>
+          <th class="p-4 font-medium">Date</th>
+          <th class="p-4 font-medium">Status</th>
+          <th class="p-4 font-medium text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @posts.each do |post| %>
+          <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+            <td class="p-4 font-medium"><%= post.title %></td>
+            <td class="p-4 opacity-60 font-mono text-xs"><%= post.created_at.strftime('%b %d, %Y') %></td>
+            <td class="p-4">
+              <% if post.published? %>
+                <span class="px-2 py-0.5 text-xs bg-[var(--accent-green)]/20 text-[var(--accent-green)] rounded-full">Published</span>
+              <% else %>
+                <span class="px-2 py-0.5 text-xs bg-white/10 rounded-full opacity-50">Draft</span>
+              <% end %>
+            </td>
+            <td class="p-4 text-right">
+              <%= link_to 'Edit', edit_admin_post_path(post), class: 'text-sm opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors mr-4' %>
+              <%= button_to 'Delete', admin_post_path(post), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: 'text-sm opacity-40 hover:opacity-100 hover:text-red-400 transition-colors bg-transparent border-none cursor-pointer inline' %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 </div>

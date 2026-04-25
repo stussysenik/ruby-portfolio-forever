@@ -1,21 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:wght@300;400;600&family=Fira+Code:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;700&display=swap');
+
 @import "tailwindcss";
 
+/* ============================================
+   DESIGN SYSTEM - Refined Minimalism
+   Inspired by DeepMind, Renaissance Tech aesthetics
+   ============================================ */
+
 :root {
-  --body-bg: #00001a;
-  --body-fg: #e0e0e0;
+  /* === Scale - Breathing Room === */
+  --space-unit: 1rem;
+  --space-3xs: calc(var(--space-unit) * 0.0625);
+  --space-2xs: calc(var(--space-unit) * 0.125);
+  --space-xs: calc(var(--space-unit) * 0.25);
+  --space-sm: calc(var(--space-unit) * 0.5);
+  --space-md: var(--space-unit);
+  --space-lg: calc(var(--space-unit) * 1.5);
+  --space-xl: calc(var(--space-unit) * 2);
+  --space-2xl: calc(var(--space-unit) * 3);
+  --space-3xl: calc(var(--space-unit) * 4);
+  --space-4xl: calc(var(--space-unit) * 6);
+  --space-5xl: calc(var(--space-unit) * 8);
+  --space-6xl: calc(var(--space-unit) * 12);
+
+  /* === Colors - Refined Minimalism === */
+  --body-bg: #050510;
+  --body-fg: #e8e8ec;
   --accent-green: #39ff14;
+  --surface-raised: rgba(255, 255, 255, 0.03);
+  --surface-overlay: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --text-muted: rgba(232, 232, 236, 0.5);
+  --text-faint: rgba(232, 232, 236, 0.3);
+
+  /* === Typography === */
+  --font-body: "Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "IBM Plex Mono", monospace;
+  --font-serif: "Crimson Pro", Georgia, serif;
+  --font-sans: var(--font-body);
+
+  /* === Fluid Typography - Senior Engineering Scale === */
+  --font-size-3xs: 0.65rem;
+  --font-size-2xs: 0.75rem;
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: 2.5rem;
+  --font-size-3xl: 3.5rem;
+  --font-size-4xl: 5rem;
+  --font-size-display: clamp(3rem, 6vw, 8rem);
+
+  /* === Container === */
+  --container-max: 1400px;
+  --container-padding: var(--space-xl);
+
+  /* === Motion === */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background-color: var(--body-bg);
   color: var(--body-fg);
-  font-family: system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: var(--accent-green);
+  color: var(--body-bg);
 }
 
 ::view-transition-old(root),
@@ -26,13 +93,64 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
-input, textarea {
+input, textarea, select {
   color: var(--body-fg);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  font-size: var(--font-size-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 2px rgba(57, 255, 20, 0.1);
 }
 
 .prose p {
   margin-bottom: 1.25em;
   line-height: 1.75;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* === Utility Classes === */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-faint {
+  color: var(--text-faint);
+}
+
+.surface-raised {
+  background-color: var(--surface-raised);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.border-hover {
+  border-color: var(--border-hover);
 }

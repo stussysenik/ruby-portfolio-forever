@@ -1,15 +1,32 @@
-<%= form_with model: [:admin, post], class: 'space-y-4' do |f| %>
+<%= form_with model: [:admin, post], class: 'space-y-6' do |f| %>
   <% if post.errors.any? %>
-    <div class="text-red-400 text-sm"><%= post.errors.full_messages.to_sentence %></div>
+    <div class="border border-red-400/30 rounded-lg p-4 mb-6">
+      <p class="text-red-400 text-sm font-medium mb-2"><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</p>
+      <ul class="text-sm text-red-400/70 space-y-1">
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
   <% end %>
-  <%= f.text_field :title, placeholder: 'Title', class: 'w-full bg-white/5 border border-white/10 rounded px-4 py-2 focus:outline-none focus:border-[var(--accent-green)]' %>
-  <%= f.text_area :body, placeholder: 'Body', rows: 10, class: 'w-full bg-white/5 border border-white/10 rounded px-4 py-2 focus:outline-none focus:border-[var(--accent-green)]' %>
-  <label class="flex items-center gap-2 text-sm">
-    <%= f.check_box :published, class: 'accent-[var(--accent-green)]' %>
-    Published
-  </label>
-  <div class="flex gap-3">
-    <%= f.submit 'Save', class: 'px-4 py-2 bg-[var(--accent-green)] text-[var(--body-bg)] text-sm font-medium rounded hover:brightness-110 transition cursor-pointer' %>
-    <%= link_to 'Cancel', admin_posts_path, class: 'px-4 py-2 text-sm opacity-60 hover:opacity-100 transition' %>
+
+  <div>
+    <%= f.label :title, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :title, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :body, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_area :body, rows: 12, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.check_box :published, class: 'rounded border-white/20 bg-white/5 text-[var(--accent-green)] focus:ring-[var(--accent-green)]' %>
+    <%= f.label :published, 'Published', class: 'text-sm opacity-70' %>
+  </div>
+
+  <div class="flex gap-4 pt-4">
+    <%= f.submit class: 'px-6 py-2 bg-[var(--accent-green)] text-black text-sm font-medium rounded-lg hover:brightness-110 transition-all cursor-pointer' %>
+    <%= link_to 'Cancel', admin_posts_path, class: 'px-6 py-2 border border-white/20 text-sm rounded-lg hover:border-[var(--accent-green)] transition-colors' %>
   </div>
 <% end %>

@@ -1,0 +1,74 @@
+<% content_for :title, "Admin Dashboard — Stüssy Senik" %>
+
+<div class="max-w-6xl mx-auto px-6 py-8">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-light">Dashboard</h1>
+    <div class="flex gap-3">
+      <%= link_to 'View Site', root_path, target: '_blank', class: 'text-sm px-4 py-2 border border-white/20 rounded-lg hover:border-[var(--accent-green)] transition-colors' %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+    <div class="border border-white/10 rounded-xl p-6">
+      <p class="text-3xl font-light text-[var(--accent-green)] mb-1"><%= @post_count %></p>
+      <p class="text-sm opacity-50">Posts</p>
+      <p class="text-xs opacity-30 mt-1"><%= @published_posts %> published</p>
+    </div>
+    <div class="border border-white/10 rounded-xl p-6">
+      <p class="text-3xl font-light text-[var(--accent-green)] mb-1"><%= @work_count %></p>
+      <p class="text-sm opacity-50">Works</p>
+      <p class="text-xs opacity-30 mt-1"><%= @published_works %> published</p>
+    </div>
+    <div class="border border-white/10 rounded-xl p-6">
+      <p class="text-3xl font-light text-[var(--accent-green)] mb-1"><%= @cv_entry_count %></p>
+      <p class="text-sm opacity-50">CV Entries</p>
+    </div>
+    <div class="border border-white/10 rounded-xl p-6">
+      <p class="text-3xl font-light text-[var(--accent-green)] mb-1"><%= @skill_count %></p>
+      <p class="text-sm opacity-50">Skills</p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="border border-white/10 rounded-xl p-6">
+      <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-4">Quick Links</h2>
+      <div class="space-y-2">
+        <%= link_to admin_posts_path, class: 'block p-3 rounded-lg hover:bg-white/5 transition-colors' do %>
+          <div class="flex items-center justify-between">
+            <span>Manage Posts</span>
+            <span class="text-xs opacity-40">→</span>
+          </div>
+        <% end %>
+        <%= link_to admin_works_path, class: 'block p-3 rounded-lg hover:bg-white/5 transition-colors' do %>
+          <div class="flex items-center justify-between">
+            <span>Manage Works</span>
+            <span class="text-xs opacity-40">→</span>
+          </div>
+        <% end %>
+        <%= link_to admin_cv_entries_path, class: 'block p-3 rounded-lg hover:bg-white/5 transition-colors' do %>
+          <div class="flex items-center justify-between">
+            <span>Manage CV</span>
+            <span class="text-xs opacity-40">→</span>
+          </div>
+        <% end %>
+        <%= link_to admin_skills_path, class: 'block p-3 rounded-lg hover:bg-white/5 transition-colors' do %>
+          <div class="flex items-center justify-between">
+            <span>Manage Skills</span>
+            <span class="text-xs opacity-40">→</span>
+          </div>
+        <% end %>
+        <%= link_to edit_admin_profile_path, class: 'block p-3 rounded-lg hover:bg-white/5 transition-colors' do %>
+          <div class="flex items-center justify-between">
+            <span>Edit Profile</span>
+            <span class="text-xs opacity-40">→</span>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="border border-white/10 rounded-xl p-6">
+      <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-4">Recent Activity</h2>
+      <p class="text-sm opacity-40">Welcome to your portfolio admin.</p>
+    </div>
+  </div>
+</div>

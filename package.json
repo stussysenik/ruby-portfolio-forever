@@ -1,9 +1,13 @@
 {
-  "name": "app",
+  "name": "ruby-portfolio-forever",
   "private": true,
   "scripts": {
-    "build": "node esbuild.config.mjs",
-    "build:css": "npx @tailwindcss/cli -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
+    "build": "bun run esbuild.config.mjs",
+    "build:css": "bunx @tailwindcss/cli -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify",
+    "dev": "concurrently --names=web,js,css --prefix-colors=cyan.dim,yellow.dim,magenta.dim \"env RUBY_DEBUG_OPEN=true bin/rails server\" \"setsid sh -c 'bun run build -- --watch'\" \"setsid sh -c 'bun run build:css -- --watch'\"",
+    "test:e2e": "start-server-and-test 'bin/rails server -p 3000' http://localhost:3000 'npx playwright test && npx cypress run'",
+    "test:playwright": "npx playwright test",
+    "test:cypress": "npx cypress run"
   },
   "dependencies": {
     "@babel/core": "^7.29.0",
@@ -11,9 +15,14 @@
     "solid-js": "^1.9.12"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@tailwindcss/cli": "^4.2.4",
+    "concurrently": "^9.2.1",
+    "cypress": "^15.14.1",
     "esbuild": "^0.28.0",
     "esbuild-plugin-solid": "^0.6.0",
-    "tailwindcss": "^4.2.4"
+    "start-server-and-test": "^3.0.2",
+    "tailwindcss": "^4.2.4",
+    "typescript": "^6.0.3"
   }
 }

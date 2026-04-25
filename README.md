@@ -1,34 +1,82 @@
 # Ruby Portfolio Forever
 
-Minimal Rails 8 portfolio/blog with a public blog surface and a lightweight Solid-powered admin for post management.
+Production-ready Rails 8 portfolio for recruiter-facing deployment. Built with refined minimalism inspired by DeepMind and Renaissance Tech aesthetics.
 
 ![Release screenshot](docs/screenshots/release-v0.1.0-home.png)
 
-## Release Snapshot
+## Table of Contents
 
-- Repository: `https://github.com/stussysenik/ruby-portfolio-forever`
-- Release tag: `v0.1.0`
-- Date: `2026-04-23`
-- Public routes: `/`, `/blog/:id`
-- Admin routes: `/admin/posts`, `/admin/posts/new`, `/admin/posts/:id/edit`
-- Stack: Rails 8.1, SQLite, Propshaft, Tailwind 4, SolidJS, Docker
+- [Purpose](#purpose)
+- [Stack](#stack)
+- [Public Routes](#public-routes)
+- [Admin Routes](#admin-routes)
+- [Quick Start](#quick-start)
+- [Development](#development)
+- [Validation](#validation)
+- [Deployment](#deployment)
+- [Content](#content)
+- [License](#license)
 
-The current release screenshot shows the app with a single published `Hello World` post. A fresh environment can recreate that state by running `bin/rails db:seed`.
+## Purpose
 
-## Local Development
+This is a single-purpose portfolio application designed to be sent to recruiters and hiring managers. Every surface is engineered to communicate clarity, taste, and technical depth:
+
+- **Homepage** — Immediate proof of engineering and design sensibility
+- **Works** — Live, verifiable project links with context
+- **CV** — Structured resume with JSON-LD structured data for SEO
+- **Process** — Design methodology that demonstrates rigor
+- **Hire** — Direct recruiter landing page with status and contact CTAs
+- **Admin** — Full content management system for ongoing updates
+
+The design philosophy follows the Inverse-Law: maximum signal, minimum noise. Dark interface, neon green accent, editorial typography, and obsessive attention to spacing.
+
+## Stack
+
+| Layer       | Technology                                  |
+|-------------|---------------------------------------------|
+| Runtime     | **Bun** (package management, CSS builds)    |
+| Framework   | Rails 8.1 + Ruby 4.0.1                      |
+| Database    | SQLite (Solid Cache, Queue, Cable)          |
+| Styling     | Tailwind CSS 4 + Vanilla CSS design tokens  |
+| Frontend    | SolidJS (optional admin components)         |
+| Assets      | Propshaft + esbuild                         |
+| Deploy      | Docker + Railway                            |
+
+## Public Routes
+
+| Route       | Description                                             |
+|-------------|---------------------------------------------------------|
+| `/`         | Homepage — hero, featured works, skills matrix, posts   |
+| `/works`    | Project showcase with live links and year grouping      |
+| `/cv`       | Structured resume with JSON-LD Schema.org markup        |
+| `/process`  | 4-step design methodology                               |
+| `/blog`     | Notes & writing                                         |
+| `/hire`     | Recruiter landing page — roles, status, contact CTAs    |
+
+## Admin Routes
+
+| Route                | Description                        |
+|----------------------|------------------------------------|
+| `/admin`             | Dashboard with content stats       |
+| `/admin/posts`       | Blog post management               |
+| `/admin/works`       | Project management                 |
+| `/admin/cv_entries`  | Resume entries (work/edu/awards)   |
+| `/admin/skills`      | Skills matrix management           |
+| `/admin/profile`     | Personal info editing              |
+
+## Quick Start
 
 Requirements:
 
 - Ruby `4.0.1`
-- Node `23.8.0`
+- Bun `1.3+`
 - Bundler `4.x`
-- npm `10+`
 
 Setup:
 
 ```bash
 bundle install
-npm ci
+bun install
 bin/rails db:prepare
 bin/rails db:seed
 ```
@@ -36,38 +84,90 @@ bin/rails db:seed
 Run the app:
 
 ```bash
+bun run dev
+```
+
+This starts three processes concurrently:
+- **web** — Rails server on `http://localhost:3000`
+- **js** — esbuild watcher for JavaScript
+- **css** — Tailwind CSS watcher for stylesheets
+
+Alternative (requires foreman):
+
+```bash
 bin/dev
 ```
 
-Validation commands:
+## Development
+
+Individual process commands:
 
 ```bash
+# Rails server only
+bin/rails server
+
+# JavaScript build (watch mode)
+bun run build -- --watch
+
+# CSS build (watch mode)
+bun run build:css -- --watch
+
+# One-off CSS build
+bun run build:css
+
+# One-off JS build
+bun run build
+```
+
+## Validation
+
+```bash
+# Run test suite
 bin/rails test
+
+# Run linter
 bundle exec rubocop
-npm run build
-npm run build:css
+
+# Build production assets
+bun run build
+bun run build:css
 ```
 
 ## Deployment
 
-Railway is the recommended path for this repo.
+Railway is the recommended path.
 
-Why this repo fits Railway:
+Why Railway:
 
-- Railway will use the root `Dockerfile` automatically.
-- `railway.toml` pins the service to the Dockerfile builder and configures the `/up` healthcheck.
-- The app already ships with a production container path and uses `PORT`, which Railway injects at runtime.
+- Uses the root `Dockerfile` automatically
+- `railway.toml` configures the `/up` healthcheck
+- Injects `PORT` at runtime
+- SQLite persistence via mounted volume
 
 Deploy steps:
 
-1. Create a new Railway service from the GitHub repo `stussysenik/ruby-portfolio-forever`.
-2. Add `RAILS_MASTER_KEY` from `config/master.key` as a Railway variable.
-3. Attach a Railway Volume at `/rails/storage`.
-4. Deploy the service and generate a public domain.
-5. After the first boot, run `bin/rails db:seed` once if you want the documented starter content.
+1. Create a new Railway service from `stussysenik/ruby-portfolio-forever`
+2. Add `RAILS_MASTER_KEY` from `config/master.key` as a Railway variable
+3. Attach a Railway Volume at `/rails/storage`
+4. Deploy and generate a public domain
+5. Run `bin/rails db:seed` once after first boot for starter content
 
 Notes:
 
-- Production data lives in `storage/production.sqlite3` plus the Solid Cache, Queue, and Cable SQLite files in the same `storage/` directory, so the mounted volume is required if you want data to survive redeploys.
-- Vercel is not a good primary target for this app because this is a long-running Rails server, not a static or edge-first frontend.
-- Fly.io is possible, but nothing in the repo is Fly-specific today. Railway needs the fewest changes from the current codebase.
+- Production data lives in `storage/production.sqlite3` plus Solid Cache, Queue, and Cable SQLite files. The mounted volume is required for data to survive redeploys.
+- Vercel is not suitable — this is a long-running Rails server, not a static frontend.
+- Fly.io is possible but not pre-configured. Railway needs the fewest changes.
+
+## Content
+
+All portfolio content is database-driven and editable via the admin panel. The seed file includes real data for:
+
+- **Profile**: Stüssy Senik — Design Engineer & Creative Producer
+- **Works**: 11 projects spanning creative coding, AR/XR, tools, and personal software
+- **CV**: 7 work experiences, 4 education entries, 1 award
+- **Skills**: 16 skills across design, technology, and art
+- **Posts**: Sample blog post
+
+## License
+
+Private project. All rights reserved.

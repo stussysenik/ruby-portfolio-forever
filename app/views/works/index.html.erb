@@ -1,0 +1,55 @@
+<% content_for :title, "Works — Stüssy Senik" %>
+
+<section class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+  <div class="mb-12">
+    <h1 class="text-4xl md:text-5xl font-light tracking-tight mb-4">Works</h1>
+    <p class="text-lg opacity-60 max-w-xl">A selection of projects spanning creative coding, interactive experiences, tools, and personal software.</p>
+  </div>
+
+  <div class="space-y-0">
+    <% @works.group_by(&:year).sort_by(&:first).reverse.each do |year, works| %>
+      <div class="border-t border-white/10 py-8">
+        <div class="flex items-baseline gap-4 mb-6">
+          <h2 class="text-2xl font-light text-[var(--accent-green)]"><%= year %></h2>
+          <span class="text-sm opacity-40"><%= works.count %> project<%= works.count == 1 ? '' : 's' %></span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <% works.each do |work| %>
+            <article class="group border border-white/10 rounded-xl overflow-hidden hover:border-[var(--accent-green)]/50 transition-all flex flex-col">
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs opacity-40 font-mono uppercase tracking-wider"><%= work.category %></span>
+                  <% if work.featured.present? %>
+                    <span class="px-2 py-0.5 text-[10px] uppercase tracking-wider border border-[var(--accent-green)]/30 text-[var(--accent-green)] rounded-full">Featured</span>
+                  <% end %>
+                </div>
+                <%= link_to work_path(work) do %>
+                  <h3 class="text-xl font-medium mb-3 group-hover:text-[var(--accent-green)] transition-colors"><%= work.title %></h3>
+                <% end %>
+                <% if work.description.present? %>
+                  <p class="text-sm opacity-50 mb-3 line-clamp-2"><%= work.description %></p>
+                <% end %>
+                <% if work.tools.present? %>
+                  <p class="text-xs opacity-40 mb-4 font-mono"><%= work.tools %></p>
+                <% end %>
+              </div>
+              <% if work.link.present? %>
+                <div class="relative aspect-video bg-black/30 border-t border-white/10">
+                  <iframe src="<%= work.link %>" loading="lazy" class="absolute inset-0 w-full h-full" sandbox="allow-scripts allow-same-origin allow-popups" title="<%= work.title %>"></iframe>
+                  <div class="absolute inset-0 pointer-events-none group-hover:pointer-events-auto opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 flex items-center justify-center gap-4">
+                    <%= link_to work_path(work), class: 'px-4 py-2 text-sm bg-[var(--accent-green)] text-black font-medium rounded-full pointer-events-auto' do %>
+                      Open Detail
+                    <% end %>
+                    <%= link_to work.link, target: '_blank', rel: 'noopener', class: 'px-4 py-2 text-sm border border-white/20 rounded-full pointer-events-auto hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] transition-colors' do %>
+                      Visit Live
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </article>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

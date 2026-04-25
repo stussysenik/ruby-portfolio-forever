@@ -1,0 +1,78 @@
+<% content_for :title, "Hire — Stüssy Senik" %>
+
+<section class="max-w-4xl mx-auto px-6 py-16 md:py-24">
+  <div class="mb-16">
+    <p class="text-[var(--accent-green)] text-sm font-medium tracking-wider mb-4 uppercase">Available Now</p>
+    <h1 class="text-4xl md:text-6xl font-light tracking-tight mb-6">
+      This website is the <span class="text-[var(--accent-green)]">application</span>
+    </h1>
+    <p class="text-lg opacity-70 leading-relaxed max-w-2xl">
+      Every surface, interaction, and system behind it is proof — not a portfolio, a working prototype you can verify right now.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-12 mb-16">
+    <div>
+      <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-6">Top Roles</h2>
+      <div class="space-y-6">
+        <% @top_roles.each do |role| %>
+          <div class="border-l-2 border-white/10 pl-4 hover:border-[var(--accent-green)] transition-colors">
+            <h3 class="font-medium mb-1"><%= role.title %></h3>
+            <p class="text-sm opacity-60"><%= role.organization %></p>
+            <p class="text-xs opacity-40 font-mono mt-1"><%= role.start_date %> — <%= role.end_date == 'present' ? 'Now' : role.end_date %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <div>
+      <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-6">Status</h2>
+      <div class="space-y-4 text-sm opacity-70">
+        <p><span class="text-[var(--accent-green)]">Location:</span> NYC / PRAGUE</p>
+        <p><span class="text-[var(--accent-green)]">Citizenship:</span> US Citizen</p>
+        <p><span class="text-[var(--accent-green)]">Availability:</span> Open to full-time & contract</p>
+        <p><span class="text-[var(--accent-green)]">Focus:</span> Teams where clarity, trust, and taste matter</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-6">Featured Works</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <% @featured_works.each do |work| %>
+        <div class="border border-white/10 rounded-lg p-4 hover:border-[var(--accent-green)]/50 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs opacity-40 font-mono"><%= work.year %></span>
+            <span class="text-xs opacity-40"><%= work.category %></span>
+          </div>
+          <p class="font-medium text-sm"><%= work.title %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-6">Skills at a Glance</h2>
+    <div class="flex flex-wrap gap-2">
+      <% @skills.values.flatten.sort_by(&:proficiency).reverse.first(20).each do |skill| %>
+        <span class="px-3 py-1 text-xs border border-white/10 rounded-full opacity-70">
+          <%= skill.name %>
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 pt-12">
+    <h2 class="text-2xl font-light mb-6">Let's build something together</h2>
+    <div class="flex flex-wrap gap-4">
+      <%= mail_to @profile.email, class: 'px-6 py-3 bg-[var(--accent-green)] text-black font-medium rounded-full hover:brightness-110 transition-all' do %>
+        Email Me
+      <% end %>
+      <%= link_to 'https://www.linkedin.com/in/mxzou', target: '_blank', rel: 'noopener', class: 'px-6 py-3 border border-white/20 rounded-full hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] transition-all' do %>
+        LinkedIn
+      <% end %>
+      <%= link_to 'https://github.com/stussysenik', target: '_blank', rel: 'noopener', class: 'px-6 py-3 border border-white/20 rounded-full hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] transition-all' do %>
+        GitHub
+      <% end %>
+    </div>
+  </div>
+</section>

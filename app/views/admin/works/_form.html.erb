@@ -1,0 +1,63 @@
+<%= form_with model: [:admin, work], class: 'space-y-6' do |f| %>
+  <% if work.errors.any? %>
+    <div class="border border-red-400/30 rounded-lg p-4 mb-6">
+      <p class="text-red-400 text-sm font-medium mb-2"><%= pluralize(work.errors.count, "error") %> prohibited this work from being saved:</p>
+      <ul class="text-sm text-red-400/70 space-y-1">
+        <% work.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :title, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :year, class: 'block text-sm font-medium mb-2 opacity-70' %>
+      <%= f.number_field :year, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+    </div>
+    <div>
+      <%= f.label :month, class: 'block text-sm font-medium mb-2 opacity-70' %>
+      <%= f.number_field :month, min: 1, max: 12, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :category, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :category, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :description, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_area :description, rows: 3, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :link, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :link, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :featured, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :featured, placeholder: 'e.g. orange, green, gold', class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :tools, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :tools, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.check_box :published, class: 'rounded border-white/20 bg-white/5 text-[var(--accent-green)] focus:ring-[var(--accent-green)]' %>
+    <%= f.label :published, 'Published', class: 'text-sm opacity-70' %>
+  </div>
+
+  <div class="flex gap-4 pt-4">
+    <%= f.submit class: 'px-6 py-2 bg-[var(--accent-green)] text-black text-sm font-medium rounded-lg hover:brightness-110 transition-all cursor-pointer' %>
+    <%= link_to 'Cancel', admin_works_path, class: 'px-6 py-2 border border-white/20 text-sm rounded-lg hover:border-[var(--accent-green)] transition-colors' %>
+  </div>
+<% end %>

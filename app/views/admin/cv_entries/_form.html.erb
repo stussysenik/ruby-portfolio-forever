@@ -1,0 +1,73 @@
+<%= form_with model: [:admin, cv_entry], class: 'space-y-6' do |f| %>
+  <% if cv_entry.errors.any? %>
+    <div class="border border-red-400/30 rounded-lg p-4 mb-6">
+      <p class="text-red-400 text-sm font-medium mb-2"><%= pluralize(cv_entry.errors.count, "error") %> prohibited this entry from being saved:</p>
+      <ul class="text-sm text-red-400/70 space-y-1">
+        <% cv_entry.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :entry_type, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.select :entry_type, ['work', 'education', 'award', 'publication', 'project'], {}, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :title, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :title, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :organization, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :organization, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :location, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :location, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :start_date, class: 'block text-sm font-medium mb-2 opacity-70' %>
+      <%= f.text_field :start_date, placeholder: 'YYYY-MM', class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+    </div>
+    <div>
+      <%= f.label :end_date, class: 'block text-sm font-medium mb-2 opacity-70' %>
+      <%= f.text_field :end_date, placeholder: 'YYYY-MM or present', class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :description, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_area :description, rows: 3, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :highlights, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_area :highlights, rows: 4, placeholder: 'One per line', class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :tools, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :tools, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :url, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.text_field :url, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div>
+    <%= f.label :sort_order, class: 'block text-sm font-medium mb-2 opacity-70' %>
+    <%= f.number_field :sort_order, class: 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-[var(--accent-green)] focus:outline-none transition-colors' %>
+  </div>
+
+  <div class="flex gap-4 pt-4">
+    <%= f.submit class: 'px-6 py-2 bg-[var(--accent-green)] text-black text-sm font-medium rounded-lg hover:brightness-110 transition-all cursor-pointer' %>
+    <%= link_to 'Cancel', admin_cv_entries_path, class: 'px-6 py-2 border border-white/20 text-sm rounded-lg hover:border-[var(--accent-green)] transition-colors' %>
+  </div>
+<% end %>

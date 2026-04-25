@@ -1,8 +1,15 @@
-<article class="max-w-3xl mx-auto px-6 py-12">
-  <h1 class="text-4xl font-light mb-4 tracking-tight"><%= @post.title %></h1>
-  <time class="text-sm opacity-60 mb-8 block"><%= @post.created_at.strftime('%b %d, %Y') %></time>
+<% content_for :title, "#{@post.title} — Stüssy Senik" %>
+
+<article class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+  <header class="mb-12">
+    <h1 class="text-4xl md:text-5xl font-light tracking-tight mb-4"><%= @post.title %></h1>
+    <time class="text-sm opacity-50 font-mono"><%= @post.created_at.strftime('%b %d, %Y') %></time>
+  </header>
   <div class="prose prose-invert prose-lg max-w-none">
     <%= simple_format @post.body %>
   </div>
-  <%= link_to '← Back', posts_path, class: 'mt-12 inline-block text-sm hover:text-[var(--accent-green)] transition-colors' %>
+  <%= link_to posts_path, class: 'mt-16 inline-flex items-center gap-2 text-sm opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' do %>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    All posts
+  <% end %>
 </article>

@@ -1,13 +1,18 @@
-<div class="max-w-3xl mx-auto px-6 py-12">
-  <h1 class="text-4xl font-light mb-8 tracking-tight">Blog</h1>
-  <div class="space-y-8">
+<% content_for :title, "Blog — Stüssy Senik" %>
+
+<section class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+  <div class="mb-12">
+    <h1 class="text-4xl md:text-5xl font-light tracking-tight mb-4">Blog</h1>
+    <p class="text-lg opacity-60">Notes on engineering, design, and creative technology.</p>
+  </div>
+  <div class="space-y-10">
     <% @posts.each do |post| %>
-      <article class="group">
+      <article class="group border-b border-white/10 pb-8">
         <%= link_to post_path(post), class: "block" do %>
-          <h2 class="text-xl font-normal mb-2 group-hover:text-[var(--accent-green)] transition-colors duration-200"><%= post.title %></h2>
-          <time class="text-sm opacity-60"><%= post.created_at.strftime('%b %d, %Y') %></time>
+          <h2 class="text-xl font-medium mb-3 group-hover:text-[var(--accent-green)] transition-colors duration-200"><%= post.title %></h2>
+          <time class="text-sm opacity-50 font-mono"><%= post.created_at.strftime('%b %d, %Y') %></time>
         <% end %>
       </article>
     <% end %>
   </div>
-</div>
+</section>

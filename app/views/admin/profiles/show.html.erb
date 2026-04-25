@@ -1,0 +1,53 @@
+<% content_for :title, "Profile — Admin" %>
+
+<div class="max-w-2xl mx-auto px-6 py-8">
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-2xl font-light">Profile</h1>
+    <%= link_to 'Edit', edit_admin_profile_path, class: 'px-4 py-2 border border-white/20 text-sm rounded-lg hover:border-[var(--accent-green)] transition-colors' %>
+  </div>
+
+  <div class="border border-white/10 rounded-xl p-6 space-y-6">
+    <div>
+      <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Name</p>
+      <p class="font-medium"><%= @profile.name %></p>
+    </div>
+    <div>
+      <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Tagline</p>
+      <p class="opacity-80"><%= @profile.tagline %></p>
+    </div>
+    <div>
+      <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Short Bio</p>
+      <p class="opacity-80 text-sm leading-relaxed"><%= @profile.short_bio %></p>
+    </div>
+    <div>
+      <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Long Bio</p>
+      <p class="opacity-80 text-sm leading-relaxed whitespace-pre-line"><%= @profile.long_bio %></p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Location</p>
+        <p class="opacity-80 text-sm"><%= @profile.location %></p>
+      </div>
+      <div>
+        <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Email</p>
+        <p class="opacity-80 text-sm"><%= @profile.email %></p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Available</p>
+        <p class="text-sm">
+          <% if @profile.available? %>
+            <span class="text-[var(--accent-green)]">Yes</span>
+          <% else %>
+            <span class="opacity-50">No</span>
+          <% end %>
+        </p>
+      </div>
+      <div>
+        <p class="text-xs opacity-40 uppercase tracking-wider mb-1">Edition</p>
+        <p class="opacity-80 text-sm font-mono"><%= @profile.edition %></p>
+      </div>
+    </div>
+  </div>
+</div>

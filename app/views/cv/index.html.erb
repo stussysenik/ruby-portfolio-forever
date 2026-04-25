@@ -1,0 +1,138 @@
+<% content_for :title, "CV — Stüssy Senik" %>
+
+<% content_for :head do %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "MENGXUAN 'SENIK' ZOU",
+    "jobTitle": "Design Engineer & Creative Producer",
+    "url": "<%= request.original_url %>",
+    "email": "<%= @profile.email %>",
+    "sameAs": [
+      "https://github.com/stussysenik",
+      "https://www.linkedin.com/in/mxzou",
+      "https://instagram.com/mx.zou",
+      "https://www.imdb.com/name/nm14502866/"
+    ],
+    "knowsAbout": [
+      <% @skills.values.flatten.each_with_index do |skill, i| %>
+      {
+        "@type": "Thing",
+        "name": "<%= skill.name %>"
+      }<%= "," unless i == @skills.values.flatten.size - 1 %>
+      <% end %>
+    ]
+  }
+  </script>
+<% end %>
+
+<section class="max-w-4xl mx-auto px-6 py-16 md:py-24">
+  <div class="mb-16">
+    <h1 class="text-4xl md:text-5xl font-light tracking-tight mb-4">MENGXUAN "SENIK" ZOU</h1>
+    <p class="text-xl opacity-60 mb-2">Design Engineer & Creative Producer</p>
+    <p class="text-sm opacity-40"><%= @profile.location %> · <%= @profile.email %></p>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-8">Summary</h2>
+    <p class="text-lg leading-relaxed opacity-80 max-w-2xl">
+      Polymath engineer at the convergence of software, film, music, and design. Formally trained at Cooper Union and FAMU Prague, with production experience spanning B2B product engineering, simultaneous translation across 4 languages, community radio, and EU-funded filmmaking. Building tools and experiences for 1 billion people in mind.
+    </p>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-8">Experience</h2>
+    <div class="space-y-10">
+      <% @work_experience.each do |entry| %>
+        <div class="border-l-2 border-white/10 pl-6 hover:border-[var(--accent-green)] transition-colors">
+          <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-2">
+            <h3 class="text-lg font-medium"><%= entry.title %></h3>
+            <span class="text-sm opacity-40 font-mono whitespace-nowrap"><%= entry.start_date %> — <%= entry.end_date %></span>
+          </div>
+          <p class="text-sm opacity-60 mb-2"><%= entry.organization %><%= ", #{entry.location}" if entry.location.present? %></p>
+          <p class="text-sm opacity-70 leading-relaxed mb-3"><%= entry.description %></p>
+          <% if entry.highlights.present? %>
+            <ul class="space-y-1">
+              <% entry.highlights.split("\n").each do |highlight| %>
+                <li class="text-sm opacity-50 flex items-start gap-2">
+                  <span class="text-[var(--accent-green)] mt-1">›</span>
+                  <%= highlight %>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+          <% if entry.tools.present? %>
+            <p class="text-xs opacity-30 mt-3 font-mono"><%= entry.tools %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-8">Education</h2>
+    <div class="space-y-8">
+      <% @education.each do |entry| %>
+        <div class="border-l-2 border-white/10 pl-6 hover:border-[var(--accent-green)] transition-colors">
+          <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-1">
+            <h3 class="text-lg font-medium"><%= entry.title %></h3>
+            <span class="text-sm opacity-40 font-mono whitespace-nowrap"><%= entry.start_date %> — <%= entry.end_date %></span>
+          </div>
+          <p class="text-sm opacity-60 mb-1"><%= entry.organization %><%= ", #{entry.location}" if entry.location.present? %></p>
+          <% if entry.description.present? %>
+            <p class="text-sm opacity-50"><%= entry.description %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-8">Awards & Recognition</h2>
+    <div class="space-y-4">
+      <% @awards.each do |entry| %>
+        <div class="flex items-baseline gap-4">
+          <span class="text-sm opacity-40 font-mono whitespace-nowrap"><%= entry.start_date %></span>
+          <div>
+            <p class="font-medium"><%= entry.title %></p>
+            <p class="text-sm opacity-50"><%= entry.organization %> — <%= entry.description %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-8">Skills</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <% @skills.each do |category, skills| %>
+        <div>
+          <h3 class="text-xs font-medium uppercase tracking-wider opacity-40 mb-4"><%= category %></h3>
+          <div class="flex flex-wrap gap-2">
+            <% skills.each do |skill| %>
+              <span class="px-3 py-1 text-xs border border-white/10 rounded-full opacity-70 hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] transition-colors cursor-default">
+                <%= skill.name %>
+              </span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mb-16">
+    <h2 class="text-sm font-medium uppercase tracking-wider opacity-50 mb-4">Languages</h2>
+    <div class="flex flex-wrap gap-6 text-sm">
+      <span class="opacity-70">EN <span class="opacity-40">Native / Fluent</span></span>
+      <span class="opacity-70">中文 ZH <span class="opacity-40">Native</span></span>
+      <span class="opacity-70">CZ <span class="opacity-40">Fluent</span></span>
+      <span class="opacity-70">DE <span class="opacity-40">Conversational</span></span>
+    </div>
+  </div>
+
+  <div class="flex gap-4 pt-8 border-t border-white/10">
+    <%= link_to 'Download PDF', '#', class: 'px-4 py-2 text-sm border border-white/20 rounded-lg hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] transition-colors opacity-50 cursor-not-allowed' %>
+    <%= link_to 'Hire Me', hire_path, class: 'px-4 py-2 text-sm bg-[var(--accent-green)] text-black font-medium rounded-lg hover:brightness-110 transition-all' %>
+  </div>
+</section>

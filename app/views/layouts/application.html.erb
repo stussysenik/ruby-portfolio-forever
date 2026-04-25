@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Ruby Portfolio Forever" %></title>
+    <title><%= content_for(:title) || "Stüssy Senik — Design Engineer & Creative Producer" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Ruby Portfolio Forever">
+    <meta name="application-name" content="Stüssy Senik">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="<%= content_for(:meta_description) || "Design Engineer & Creative Producer. Building at the intersection of engineering, creative production, and design — from code to camera." %>">
+    <meta name="author" content="Stüssy Senik">
+    <meta property="og:title" content="<%= content_for(:title) || "Stüssy Senik — Design Engineer & Creative Producer" %>">
+    <meta property="og:description" content="<%= content_for(:meta_description) || "Design Engineer & Creative Producer. Building at the intersection of engineering, creative production, and design — from code to camera." %>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= content_for(:title) || "Stüssy Senik — Design Engineer & Creative Producer" %>">
+    <meta name="twitter:description" content="<%= content_for(:meta_description) || "Design Engineer & Creative Producer. Building at the intersection of engineering, creative production, and design — from code to camera." %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -22,16 +28,46 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body>
-    <nav class="max-w-5xl mx-auto px-6 py-6 flex items-center justify-between text-sm">
-      <%= link_to 'Portfolio', root_path, class: 'font-medium tracking-wide hover:text-[var(--accent-green)] transition-colors' %>
-      <div class="flex gap-6">
+  <body class="min-h-screen flex flex-col">
+    <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between text-sm w-full">
+      <%= link_to root_path, class: 'font-medium tracking-wide hover:text-[var(--accent-green)] transition-colors' do %>
+        <span class="font-semibold">Stüssy Senik</span>
+      <% end %>
+      <div class="hidden md:flex gap-6 items-center">
+        <%= link_to 'Works', works_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'CV', cv_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'Process', process_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
         <%= link_to 'Blog', posts_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
-        <%= link_to 'Admin', admin_posts_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'Hire', hire_path, class: 'px-3 py-1.5 rounded-full border border-[var(--accent-green)] text-[var(--accent-green)] text-xs font-medium hover:bg-[var(--accent-green)] hover:text-black transition-all' %>
       </div>
+      <button type="button" class="md:hidden opacity-60" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
     </nav>
-    <main>
+
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-b border-white/10">
+      <div class="flex flex-col gap-3 text-sm">
+        <%= link_to 'Works', works_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'CV', cv_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'Process', process_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'Blog', posts_path, class: 'opacity-60 hover:opacity-100 hover:text-[var(--accent-green)] transition-colors' %>
+        <%= link_to 'Hire', hire_path, class: 'text-[var(--accent-green)] font-medium' %>
+      </div>
+    </div>
+
+    <main class="flex-1">
       <%= yield %>
     </main>
+
+    <footer class="border-t border-white/10 mt-20">
+      <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs opacity-50">
+        <p>© <%= Date.current.year %> Stüssy Senik. All rights reserved.</p>
+        <div class="flex gap-4">
+          <%= link_to 'GitHub', 'https://github.com/stussysenik', target: '_blank', rel: 'noopener', class: 'hover:text-[var(--accent-green)] transition-colors' %>
+          <%= link_to 'LinkedIn', 'https://www.linkedin.com/in/mxzou', target: '_blank', rel: 'noopener', class: 'hover:text-[var(--accent-green)] transition-colors' %>
+          <%= link_to 'Email', 'mailto:itsmxzou@gmail.com', class: 'hover:text-[var(--accent-green)] transition-colors' %>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

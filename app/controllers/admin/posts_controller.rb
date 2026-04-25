@@ -1,4 +1,5 @@
 class Admin::PostsController < ApplicationController
+  layout "admin"
   before_action :set_post, only: %i[edit update destroy]
 
   def index
