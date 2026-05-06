@@ -1,4 +1,7 @@
 <% content_for :title, "Stüssy Senik — Design Engineer & Creative Producer" %>
+<% content_for :head do %>
+  <%= javascript_include_tag "donut", type: "module" %>
+<% end %>
 
 <section class="max-w-6xl mx-auto px-6 py-16 md:py-24">
   <div class="grid md:grid-cols-2 gap-12 items-center">
@@ -19,18 +22,22 @@
         <% end %>
       </div>
     </div>
-    <div class="hidden md:block">
+    <div class="hidden md:block hero-visual">
       <div class="relative">
         <div class="absolute inset-0 bg-[var(--accent-green)] opacity-10 blur-3xl rounded-full"></div>
-        <div class="relative border border-white/10 rounded-2xl p-8 bg-white/5 backdrop-blur">
+        <div class="relative border border-white/10 rounded-2xl p-6 bg-white/5 backdrop-blur">
           <div class="font-mono text-xs opacity-50 mb-4">$ whoami</div>
-          <div class="font-mono text-sm leading-relaxed space-y-2">
+          <div class="font-mono text-sm leading-relaxed space-y-2 mb-6">
             <p><span class="text-[var(--accent-green)]">name:</span> Stüssy Senik</p>
             <p><span class="text-[var(--accent-green)]">role:</span> Design Engineer</p>
             <p><span class="text-[var(--accent-green)]">location:</span> <%= @profile.location %></p>
             <p><span class="text-[var(--accent-green)]">status:</span> <%= @profile.available ? "Available for work" : "Not available" %></p>
             <p><span class="text-[var(--accent-green)]">stack:</span> Rails, TypeScript, Three.js, WebGL</p>
             <p><span class="text-[var(--accent-green)]">languages:</span> EN, ZH, CZ, DE</p>
+          </div>
+          <div class="border-t border-white/10 pt-4">
+            <div class="font-mono text-xs opacity-50 mb-3">interactive torus</div>
+            <div data-donut></div>
           </div>
         </div>
       </div>

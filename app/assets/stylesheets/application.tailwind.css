@@ -154,3 +154,95 @@ input:focus, textarea:focus, select:focus {
 .border-hover {
   border-color: var(--border-hover);
 }
+
+/* ============================================
+   ASCII DONUT
+   ============================================ */
+
+.donut-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.donut-display {
+  overflow: hidden;
+  max-width: 100%;
+  will-change: transform;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.donut-display.is-dragging {
+  cursor: grabbing;
+}
+
+.donut-display.shift-ready {
+  cursor: move;
+}
+
+.donut-display.is-positional {
+  cursor: move;
+}
+
+.donut-display.is-positional.is-dragging {
+  cursor: grabbing;
+}
+
+.donut-ascii {
+  will-change: opacity, transform;
+  font-family: var(--font-mono);
+  font-size: clamp(5px, 1.6vw, 11px);
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: var(--accent-green);
+  margin: 0;
+  text-align: center;
+  white-space: pre;
+  overflow: hidden;
+  touch-action: none;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .donut-ascii {
+    font-size: clamp(8px, 1.35vw, 13px);
+  }
+}
+
+/* ============================================
+   ASCII WAVE
+   ============================================ */
+
+.wave-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wave-display {
+  overflow: hidden;
+  max-width: 100%;
+  will-change: transform;
+}
+
+.wave-ascii {
+  will-change: opacity, transform;
+  font-family: var(--font-mono);
+  font-size: clamp(5px, 1.6vw, 11px);
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  color: var(--accent-green);
+  margin: 0;
+  text-align: center;
+  white-space: pre;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .wave-ascii {
+    font-size: clamp(8px, 1.35vw, 13px);
+  }
+}

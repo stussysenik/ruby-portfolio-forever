@@ -2,7 +2,11 @@ import * as esbuild from 'esbuild';
 import { solidPlugin } from 'esbuild-plugin-solid';
 
 const options = {
-  entryPoints: ['app/javascript/application.jsx'],
+  entryPoints: [
+    'app/javascript/application.jsx',
+    'app/javascript/donut.js',
+    'app/javascript/wave.js',
+  ],
   bundle: true,
   sourcemap: true,
   format: 'esm',
