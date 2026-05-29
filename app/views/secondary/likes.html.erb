@@ -1,0 +1,31 @@
+<% content_for :title, "Likes" %>
+<% content_for :meta_description, @likes_page.fetch("summary") %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Likes</p>
+      <h1 class="page-title"><%= @likes_page.fetch("title") %></h1>
+      <p class="lede"><%= @likes_page.fetch("summary") %></p>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Why this route stays</p>
+      <p class="section-copy">The portfolio is more legible when the ongoing references behind the work are visible, but kept out of the main employer route hierarchy.</p>
+    </aside>
+  </div>
+
+  <section class="interest-grid">
+    <% @like_groups.each do |group| %>
+      <article class="panel interest-card">
+        <p class="eyebrow"><%= format("%02d", group.order + 1) %></p>
+        <h2 class="section-title"><%= group.title %></h2>
+        <div class="pill-row">
+          <% group.items.each do |item| %>
+            <span class="chip"><%= item %></span>
+          <% end %>
+        </div>
+      </article>
+    <% end %>
+  </section>
+</section>

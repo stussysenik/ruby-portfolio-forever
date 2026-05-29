@@ -1,0 +1,30 @@
+legacy_repo_path: /Users/s3nik/Desktop/portfolio-forever
+legacy_studio_path: /Users/s3nik/Desktop/portfolio-forever/sanity.config.ts
+allowed_public_sources:
+  - /Users/s3nik/Desktop/portfolio-forever/src/pages/index.astro
+  - /Users/s3nik/Desktop/portfolio-forever/src/pages/works.astro
+  - /Users/s3nik/Desktop/portfolio-forever/src/pages/cv.astro
+  - /Users/s3nik/Desktop/portfolio-forever/src/pages/process.astro
+  - /Users/s3nik/Desktop/portfolio-forever/src/lib/astro/site-content.ts
+  - /Users/s3nik/Desktop/portfolio-forever/src/lib/server/public-works.ts
+  - /Users/s3nik/Desktop/ruby-portfolio-forever/openspec/changes/employer-facing-content-verified-mvp/proposal.md
+  - /Users/s3nik/Desktop/ruby-portfolio-forever/openspec/changes/employer-facing-content-verified-mvp/design.md
+  - /Users/s3nik/Desktop/ruby-portfolio-forever/openspec/changes/employer-facing-content-verified-mvp/decision-log.md
+content_rule: No invented project claims, role claims, or client claims. Public copy must trace to the source repo, reviewed references, or explicit later user edits.
+reference_traits:
+  - id: Reference A
+    traits:
+      - clean top-shell
+      - direct works ledger
+      - strong identity strip
+      - mobile-friendly directness
+  - id: Reference B
+    traits:
+      - strongest desktop left rail
+      - stronger connect panel
+      - better large-screen orientation
+  - id: Reference C
+    traits:
+      - strongest show-the-thing behavior
+      - live previews and embeds
+      - more energetic homepage proof

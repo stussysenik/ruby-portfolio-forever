@@ -1,0 +1,54 @@
+<% content_for :title, "CV" %>
+<% content_for :meta_description, "Structured CV for #{profile.name}: role, contact points, disciplines, and verified experience timeline." %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Curriculum vitae</p>
+      <h1 class="page-title"><%= profile.name %></h1>
+      <p class="lede"><%= profile.summary %></p>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Contact</p>
+      <div class="stack-list">
+        <div>
+          <p class="meta-label">Base</p>
+          <p><%= profile.location %></p>
+        </div>
+        <div>
+          <p class="meta-label">Email</p>
+          <p><a href="mailto:<%= profile.email %>"><%= profile.email %></a></p>
+        </div>
+        <div>
+          <p class="meta-label">Website</p>
+          <p><a href="<%= profile.website %>"><%= profile.website.sub(%r{\Ahttps?://}, "") %></a></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block page-stack">
+    <div class="pill-row">
+      <% profile.disciplines.each do |discipline| %>
+        <span class="chip"><%= discipline %></span>
+      <% end %>
+    </div>
+
+    <div class="cv-list">
+      <% @experience_entries.each do |entry| %>
+        <article class="timeline-row">
+          <p class="timeline-period"><%= entry.period %></p>
+          <h2 class="timeline-title"><%= entry.role %></h2>
+          <p class="section-copy"><strong><%= entry.organization %></strong></p>
+          <p class="section-copy"><%= entry.summary %></p>
+          <ul>
+            <% entry.bullets.each do |bullet| %>
+              <li><%= bullet %></li>
+            <% end %>
+          </ul>
+        </article>
+      <% end %>
+    </div>
+  </section>
+</section>

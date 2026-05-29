@@ -1,0 +1,26 @@
+<% content_for :title, "Gifts" %>
+<% content_for :meta_description, @gift_config.description %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Gifts</p>
+      <h1 class="page-title"><%= @gift_config.title %></h1>
+      <p class="lede"><%= @gift_config.description %></p>
+
+      <div class="pill-row">
+        <% @gift_config.suggestions.each do |suggestion| %>
+          <span class="chip"><%= suggestion %></span>
+        <% end %>
+      </div>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Open exchange</p>
+      <p class="section-copy"><%= @gift_config.manifesto %></p>
+      <div class="button-row">
+        <a href="mailto:<%= @gift_config.email %>" class="button-link button-link--primary">Open email</a>
+      </div>
+    </aside>
+  </div>
+</section>

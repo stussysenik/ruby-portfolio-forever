@@ -1,0 +1,552 @@
+<!-- BEGIN app/views/layouts/application.html.erb
+--><!DOCTYPE html>
+<html>
+  <head>
+    <title>Editorial | Stussy Senik</title>
+    <meta name="description" content="Editorial control surface for the Rails portfolio: edit file paths, add works, publish posts, and track provenance.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ruby Portfolio Forever">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="CG63Tp14KH8JvXDarx9s3P8_-5da4gs91AR9h4ANaV3qZY7USB83BQbfuLzm0mrNLtyDVfN42qYCTBocd7HEPw" />
+    
+
+    
+
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="stylesheet" href="/assets/application-43786f91.css" data-turbo-track="reload" />
+    <script src="/assets/application-332991a0.js" data-turbo-track="reload" type="module"></script>
+  </head>
+
+  <body class="admin show">
+    <div class="site-shell">
+      <aside class="site-rail">
+        <div class="site-rail__group">
+          <a href="/" class="site-wordmark">STUSSY SENIK</a>
+          <p class="site-rail__role">Creative technologist and design engineer</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/" class="site-nav__link">
+              <span>Home</span>
+              <span class="site-nav__path">/</span>
+            </a>
+            <a href="/works" class="site-nav__link">
+              <span>Works</span>
+              <span class="site-nav__path">/works</span>
+            </a>
+            <a href="/cv" class="site-nav__link">
+              <span>CV</span>
+              <span class="site-nav__path">/cv</span>
+            </a>
+            <a href="/process" class="site-nav__link">
+              <span>Process</span>
+              <span class="site-nav__path">/process</span>
+            </a>
+            <a href="/blog" class="site-nav__link">
+              <span>Blog</span>
+              <span class="site-nav__path">/blog</span>
+            </a>
+        </nav>
+
+        <dl class="site-meta">
+          <div>
+            <dt>Base</dt>
+            <dd>Prague, remote-friendly</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Available for projects</dd>
+          </div>
+        </dl>
+
+        <div class="site-connections">
+            <a href="mailto:hello@portfolio-forever.com" >
+              <span>Email</span>
+              <span></span>
+            </a>
+            <a href="https://github.com/stussysenik" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>GitHub</span>
+              <span>github.com</span>
+            </a>
+            <a href="https://linkedin.com/in/mxzou" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>LinkedIn</span>
+              <span>linkedin.com</span>
+            </a>
+            <a href="https://instagram.com/mx.zou" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>Instagram</span>
+              <span>instagram.com</span>
+            </a>
+        </div>
+      </aside>
+
+      <div class="site-frame">
+        <header class="site-mobile">
+          <a href="/" class="site-mobile__wordmark">STUSSY SENIK</a>
+          <details class="site-mobile__menu">
+            <summary>Menu</summary>
+            <nav aria-label="Mobile">
+                <a href="/">Home</a>
+                <a href="/works">Works</a>
+                <a href="/cv">CV</a>
+                <a href="/process">Process</a>
+                <a href="/blog">Blog</a>
+            </nav>
+          </details>
+        </header>
+
+        <main class="page-shell">
+          <!-- BEGIN app/views/admin/show.html.erb
+-->
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Editorial control</p>
+      <h1 class="page-title">File-first editorial dashboard.</h1>
+      <p class="lede">This route is the operating surface for the submission build: content files, route inventory, works proof, and verification pointers in one place. Sanity remains a documented external lane, not a half-embedded promise inside Rails.</p>
+
+      <div class="pill-row">
+        <span class="chip">11 works</span>
+        <span class="chip">3 posts</span>
+        <span class="chip">file-first editing</span>
+      </div>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Current setup</p>
+      <p class="section-copy">Works, CV, process, shell copy, secondary routes, and provenance all live in <code>config/content</code>. Blog posts live in <code>content/posts</code>.</p>
+      <p class="section-copy">Sanity decision: preserved honestly as an external workflow at <code>/Users/s3nik/Desktop/portfolio-forever/sanity.config.ts</code>, but not embedded into this Rails app for the submission pass.</p>
+      <div class="admin-actions">
+        <span class="chip">bin/dev</span>
+        <span class="chip">zeitwerk:check</span>
+        <span class="chip">assets:precompile</span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Visual preview</p>
+      <h2 class="section-title">Live route preview — edit YAML, reload, see the surface.</h2>
+      <p class="section-copy">Select a route or a work to render a live preview below. This replaces the Sanity visual-editing surface with a file-first equivalent: change content, refresh the frame, verify before committing.</p>
+    </div>
+
+    <div class="preview-panel" data-controller="preview-panel">
+      <div class="preview-panel__controls">
+        <div class="preview-panel__tabs">
+            <button type="button"
+              data-preview-panel-target="tab"
+              data-path="/"
+              data-action="preview-panel#switch">
+              Home
+            </button>
+            <button type="button"
+              data-preview-panel-target="tab"
+              data-path="/works"
+              data-action="preview-panel#switch">
+              Works
+            </button>
+            <button type="button"
+              data-preview-panel-target="tab"
+              data-path="/cv"
+              data-action="preview-panel#switch">
+              CV
+            </button>
+            <button type="button"
+              data-preview-panel-target="tab"
+              data-path="/process"
+              data-action="preview-panel#switch">
+              Process
+            </button>
+            <button type="button"
+              data-preview-panel-target="tab"
+              data-path="/blog"
+              data-action="preview-panel#switch">
+              Blog
+            </button>
+        </div>
+        <div class="preview-panel__selector">
+          <select data-preview-panel-target="workSelect" data-action="preview-panel#selectWork">
+            <option value="">— Preview a work —</option>
+              <option value="/works/curate-your-own-network">mymind.com clone</option>
+              <option value="/works/ipod-emulator">iPod emulator</option>
+              <option value="/works/spinning-wheel-filter">spinning wheel AR face filter lottery</option>
+              <option value="/works/uyr-problem">uyr-problem</option>
+              <option value="/works/infinite-checklist">infinite checklist</option>
+              <option value="/works/typewriter">typewriter that doesn&#39;t delete, or can&#39;t go back</option>
+              <option value="/works/creative-block">ARE YOU HAVING A CREATIVE BLOCK?</option>
+              <option value="/works/bboy-filter">AR b-boy filter</option>
+              <option value="/works/ph-213">PH-213 - Electricity, Current and Magnetism concepts viz</option>
+              <option value="/works/dvd-corner">DVD corner video animation</option>
+              <option value="/works/wavelength-radio">@WAVELENGTH RADIO</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-panel__frame">
+        <iframe data-preview-panel-target="frame" src="/" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-grid">
+    <article class="admin-card">
+      <p class="admin-kicker">Profile / shell</p>
+      <h2 class="section-title">Edit the public identity surfaces</h2>
+      <p class="admin-copy">Name, role, summary, contact links, timeline, nav, footer copy, process, and secondary route discovery all live in plain YAML.</p>
+      <ul class="admin-list">
+        <li><code>config/content/site.yml</code></li>
+        <li><code>config/content/profile.yml</code></li>
+        <li><code>config/content/process.yml</code></li>
+      </ul>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Works</p>
+      <h2 class="section-title">Submission works inventory</h2>
+      <p class="admin-copy">The public set now mirrors the restored source-backed inventory. Add or update entries in <code>config/content/works.yml</code>, then pair each one with owned preview media where possible.</p>
+      <div class="pill-row">
+        <span class="chip">proof media</span>
+        <span class="chip">case page</span>
+        <span class="chip">live URL</span>
+        <span class="chip">embed if safe</span>
+      </div>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Blog</p>
+      <h2 class="section-title">Publish a note from one markdown file</h2>
+      <p class="admin-copy">Create a new file inside <code>content/posts</code> using the front matter pattern from the existing posts, or run the rake scaffold task below.</p>
+      <div class="admin-actions">
+        <span class="chip">rake content:new_post[slug]</span>
+      </div>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Routes</p>
+      <h2 class="section-title">Public route inventory</h2>
+      <p class="admin-copy">Primary routes stay employer-focused. Secondary routes are live and editable, but intentionally do not compete with the main rail hierarchy.</p>
+      <div class="secondary-route-list">
+          <a href="/" class="secondary-route-list__link">
+            <span>Home</span>
+            <span>/</span>
+          </a>
+          <a href="/works" class="secondary-route-list__link">
+            <span>Works</span>
+            <span>/works</span>
+          </a>
+          <a href="/cv" class="secondary-route-list__link">
+            <span>CV</span>
+            <span>/cv</span>
+          </a>
+          <a href="/process" class="secondary-route-list__link">
+            <span>Process</span>
+            <span>/process</span>
+          </a>
+          <a href="/blog" class="secondary-route-list__link">
+            <span>Blog</span>
+            <span>/blog</span>
+          </a>
+          <a href="/terminal" class="secondary-route-list__link">
+            <span>Terminal</span>
+            <span>/terminal</span>
+          </a>
+          <a href="/academia" class="secondary-route-list__link">
+            <span>Academia</span>
+            <span>/academia</span>
+          </a>
+          <a href="/likes" class="secondary-route-list__link">
+            <span>Likes</span>
+            <span>/likes</span>
+          </a>
+          <a href="/gifts" class="secondary-route-list__link">
+            <span>Gifts</span>
+            <span>/gifts</span>
+          </a>
+        <a href="/admin" class="secondary-route-list__link">
+          <span>Editorial</span>
+          <span>/admin</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Secondary routes</p>
+      <h2 class="section-title">Edit the broader portfolio surfaces</h2>
+      <p class="admin-copy">Terminal, academia, likes, and gifts are local to this Rails app too. The content is editable alongside the core site files without requiring a separate runtime.</p>
+      <ul class="admin-list">
+        <li><code>config/content/terminal.yml</code></li>
+        <li><code>config/content/academia.yml</code></li>
+        <li><code>config/content/likes.yml</code></li>
+        <li><code>config/content/gifts.yml</code></li>
+      </ul>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Sanity</p>
+      <h2 class="section-title">Explicitly external for now</h2>
+      <p class="admin-copy">The legacy Studio config is preserved and usable, but this build does not claim to have live embedded preview inside Rails. That is a deliberate shipping decision, not unfinished wiring.</p>
+      <ul class="admin-list">
+        <li><code>cd /Users/s3nik/Desktop/portfolio-forever</code></li>
+        <li><code>bun x sanity dev</code></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Works inventory</p>
+      <h2 class="section-title">Current submission set</h2>
+    </div>
+
+    <div class="work-grid">
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #c65d21 14%, white 86%);">
+              <img src="/previews/curate-your-own-network.png" alt="mymind.com clone preview">
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">curate-your-own-network</p>
+            <h3 class="card-title">mymind.com clone</h3>
+            <div class="pill-row">
+              <span class="chip">2026.01</span>
+              <span class="chip">Curation tool</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/curate-your-own-network" class="button-link">Case</a>
+              <a href="https://curate-your-own-network.stussysenik.com" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #8a8f96 14%, white 86%);">
+              <video src="/videos/ipod-emulator.mp4" poster="/previews/ipod-emulator.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">ipod-emulator</p>
+            <h3 class="card-title">iPod emulator</h3>
+            <div class="pill-row">
+              <span class="chip">2026.01</span>
+              <span class="chip">Interface study</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/ipod-emulator" class="button-link">Case</a>
+              <a href="https://ipod-music.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #0d8f95 14%, white 86%);">
+              <video src="/videos/spinning-wheel-ar-face-filter-lottery.mp4" poster="/previews/spinning-wheel-ar-face-filter-lottery.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">spinning-wheel-filter</p>
+            <h3 class="card-title">spinning wheel AR face filter lottery</h3>
+            <div class="pill-row">
+              <span class="chip">2026.01</span>
+              <span class="chip">AR / XR</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/spinning-wheel-filter" class="button-link">Case</a>
+              <a href="https://spinning-wheel-filter.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #7b848f 14%, white 86%);">
+              <video src="/videos/uyr-problem.mp4" poster="/previews/uyr-problem.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">uyr-problem</p>
+            <h3 class="card-title">uyr-problem</h3>
+            <div class="pill-row">
+              <span class="chip">2025.12</span>
+              <span class="chip">Utility</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/uyr-problem" class="button-link">Case</a>
+              <a href="https://uyr-problem.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #4d7a57 14%, white 86%);">
+              <video src="/videos/infinite-checklist.mp4" poster="/previews/infinite-checklist.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">infinite-checklist</p>
+            <h3 class="card-title">infinite checklist</h3>
+            <div class="pill-row">
+              <span class="chip">2025.12</span>
+              <span class="chip">Utility</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/infinite-checklist" class="button-link">Case</a>
+              <a href="https://infinite-checklist.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #a57c18 14%, white 86%);">
+              <video src="/videos/typewriter-that-doesn-t-delete-or-can-t-go-back.mp4" poster="/previews/typewriter-that-doesn-t-delete-or-can-t-go-back.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">typewriter</p>
+            <h3 class="card-title">typewriter that doesn&#39;t delete, or can&#39;t go back</h3>
+            <div class="pill-row">
+              <span class="chip">2025.12</span>
+              <span class="chip">Writing tool</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/typewriter" class="button-link">Case</a>
+              <a href="https://clean-writer.mxzou.com/" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #136f77 14%, white 86%);">
+              <video src="/videos/are-you-having-a-creative-block.mp4" poster="/previews/are-you-having-a-creative-block.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">creative-block</p>
+            <h3 class="card-title">ARE YOU HAVING A CREATIVE BLOCK?</h3>
+            <div class="pill-row">
+              <span class="chip">2025.12</span>
+              <span class="chip">Interactive piece</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/creative-block" class="button-link">Case</a>
+              <a href="https://creative-block.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #d7a9bb 14%, white 86%);">
+              <video src="/videos/ar-b-boy-filter.mp4" poster="/previews/ar-b-boy-filter.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">bboy-filter</p>
+            <h3 class="card-title">AR b-boy filter</h3>
+            <div class="pill-row">
+              <span class="chip">2025.12</span>
+              <span class="chip">AR / XR</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/bboy-filter" class="button-link">Case</a>
+              <a href="https://bboy-filter.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #39d04f 14%, white 86%);">
+              <video src="/videos/ph-213-electricity-current-and-magnetism-concepts-viz.mp4" poster="/previews/ph-213-electricity-current-and-magnetism-concepts-viz.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">ph-213</p>
+            <h3 class="card-title">PH-213 - Electricity, Current and Magnetism concepts viz</h3>
+            <div class="pill-row">
+              <span class="chip">2024.11</span>
+              <span class="chip">Visualization</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/ph-213" class="button-link">Case</a>
+              <a href="https://ph213.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #a06134 14%, white 86%);">
+              <video src="/videos/dvd-corner-video-animation.mp4" poster="/previews/dvd-corner-video-animation.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">dvd-corner</p>
+            <h3 class="card-title">DVD corner video animation</h3>
+            <div class="pill-row">
+              <span class="chip">2025.02</span>
+              <span class="chip">Interactive art</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/dvd-corner" class="button-link">Case</a>
+              <a href="https://dvd-video-animation.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, #9aa0a6 14%, white 86%);">
+              <video src="/videos/wavelength-radio.mp4" poster="/previews/wavelength-radio.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">wavelength-radio</p>
+            <h3 class="card-title">@WAVELENGTH RADIO</h3>
+            <div class="pill-row">
+              <span class="chip">2024.10</span>
+              <span class="chip">Music / community</span>
+                <span class="chip">live-embed ready</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/wavelength-radio" class="button-link">Case</a>
+              <a href="https://wavelength-radio.vercel.app" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Published notes</p>
+      <h2 class="section-title">Current file-backed blog inventory</h2>
+    </div>
+
+    <div class="blog-list">
+        <article class="post-card">
+          <p class="post-card__meta">Apr 20, 2026</p>
+          <h3 class="card-title">Building a superset instead of a downgrade</h3>
+          <p class="section-copy">The rebuild should borrow the strongest parts of the old references explicitly instead of flattening everything into one generic clean portfolio pattern.</p>
+          <span class="chip">content/posts/2026-04-20-reference-superset.md</span>
+        </article>
+        <article class="post-card">
+          <p class="post-card__meta">Apr 20, 2026</p>
+          <h3 class="card-title">File-first editorial before CMS theater</h3>
+          <p class="section-copy">File-backed YAML and markdown are enough to make the portfolio editable today, which is more valuable than stalling the submission on an unfinished admin stack.</p>
+          <span class="chip">content/posts/2026-04-20-file-first-editorial.md</span>
+        </article>
+        <article class="post-card">
+          <p class="post-card__meta">Apr 20, 2026</p>
+          <h3 class="card-title">Employer-facing content-verified MVP</h3>
+          <p class="section-copy">The portfolio only needed one thing first: a route set hiring teams could evaluate in one sitting, without waiting on a platform rewrite.</p>
+          <span class="chip">content/posts/2026-04-20-employer-facing-mvp.md</span>
+        </article>
+    </div>
+  </section>
+</section>
+<!-- END app/views/admin/show.html.erb -->
+        </main>
+
+        <footer class="footer-bar">
+          <div class="footer-bar__status">
+            <span class="footer-bar__dot" aria-hidden="true"></span>
+            <span>employer-facing routes live</span>
+          </div>
+          <div class="footer-bar__edition">
+            <span>made in prague / remote-friendly</span>
+            <a href="/admin">editorial</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
+<!-- END app/views/layouts/application.html.erb -->

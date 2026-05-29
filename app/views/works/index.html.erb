@@ -1,0 +1,93 @@
+<% content_for :title, "Works" %>
+<% content_for :meta_description, "Selected works by #{profile.name}: tools, AR/XR experiments, interface studies, and coded artifacts." %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Works</p>
+      <h1 class="page-title">Live surfaces, direct index, no filler.</h1>
+      <p class="lede">The works page stays close to the logic that already worked: a fast ledger first, then proof surfaces and deeper case pages.</p>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Route notes</p>
+      <p class="section-copy"><%= @works.length %> public works are normalized into the Rails content layer.</p>
+      <p class="section-copy">The ledger is still the fastest way to scan, but the route now carries the fuller colorful/live-proof surface from the older public builds wherever embedding is safe.</p>
+      <div class="pill-row">
+        <span class="chip">Tier 0 anchor</span>
+        <span class="chip">Proof first</span>
+        <span class="chip">full submission set</span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel">
+    <table class="works-ledger--colorful">
+      <thead>
+        <tr>
+          <th colspan="3"><span style="color: var(--accent); margin-right: 0.4rem;">◆</span> WORKS <span style="color: var(--text-muted); margin-left: 0.4rem;">[<%= @works.length %>]</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @works.each do |work| %>
+          <tr style="--row-bg: <%= work.accent %>; --row-text: <%= text_color_for_hex(work.accent) %>;">
+            <td class="work-row__date"><%= work.year %></td>
+            <td class="work-row__main">
+              <strong><a href="<%= work_path(work.slug) %>"><%= work.title %></a></strong>
+              <span><%= work.client %> · <%= work_preview_label(work) %></span>
+            </td>
+            <td class="work-row__actions">
+              <a href="<%= work_path(work.slug) %>">Case</a>
+              <a href="<%= work.live_url %>">Live ↗</a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Proof surfaces</p>
+      <h2 class="section-title">Colorful works, live where the web allows it.</h2>
+      <p class="section-copy">Embedded cards are used for frame-safe works. When a surface is better represented by owned media, the route falls back to video or still proof instead of shipping a broken iframe.</p>
+    </div>
+
+    <div class="work-grid">
+      <% @showcase_works.each do |work| %>
+        <article class="work-card work-card--showcase">
+          <div class="work-card__media work-card__media--showcase" style="background: color-mix(in srgb, <%= work.accent %> 18%, white 82%);">
+            <% if work.embed_url? %>
+              <iframe
+                src="<%= work.embed_url %>"
+                title="Live preview of <%= work.title %>"
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            <% elsif work.preview_video? %>
+              <video src="<%= work.preview_video %>" poster="<%= work.preview_image %>" autoplay muted loop playsinline></video>
+            <% elsif work.preview_image? %>
+              <img src="<%= work.preview_image %>" alt="<%= work.title %> preview">
+            <% end %>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow"><%= work.year %> · <%= work.client %></p>
+            <h3 class="card-title"><%= work.title %></h3>
+            <p class="section-copy"><%= work.proof_note %></p>
+            <div class="work-card__stack">
+              <span class="chip work-card__surface"><%= work.embed_url? ? "Live embed" : work_preview_label(work) %></span>
+              <% work.stack.first(3).each do |item| %>
+                <span class="chip"><%= item %></span>
+              <% end %>
+            </div>
+            <div class="work-card__actions">
+              <a href="<%= work_path(work.slug) %>" class="button-link">Open case</a>
+              <a href="<%= work.live_url %>" class="button-link">Open live</a>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </section>
+</section>

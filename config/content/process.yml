@@ -1,0 +1,22 @@
+title: Imagine. Re-think. Ship.
+summary: "The loop stays short on purpose: identify the real proof, cut the accidental complexity, then run the actual thing until the system answers back."
+diagram: |
+  +------------+       +--------------+       +--------+
+  |  IMAGINE   | ----> |   RE-THINK   | ----> |  SHIP  |
+  | gather     |       | compress     |       | verify |
+  | signal     | <---- | simplify     | <---- | land   |
+  +------------+       +--------------+       +--------+
+          \___________ feedback stays live ___________/
+steps:
+  - title: Imagine
+    kicker: Frame the real problem
+    description: Start by identifying the actual audience, the proof they need, and the smallest surface that can carry that proof with integrity.
+    artifact: Brief, content map, constraints
+  - title: Re-think
+    kicker: Remove the accidental system
+    description: Challenge the defaults, split concerns by ownership, and keep only the layers that justify their presence in the stack.
+    artifact: Architecture, content boundary, preview flow
+  - title: Ship
+    kicker: Verify against reality
+    description: Run the actual build, hit the actual pages, and keep the testing surface tied to behavior users and editors can observe.
+    artifact: Checks, working routes, editorial workflow

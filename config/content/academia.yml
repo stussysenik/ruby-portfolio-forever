@@ -1,0 +1,11 @@
+title: Re:mix research
+summary: Rebuilding landmark papers and extending them through code, motion, and visual systems rather than leaving them as references on a shelf.
+entries:
+  - title: Diffusion models, rebuilt
+    authors: Stussy Senik
+    venue: Independent study
+    year: 2026
+    description: Rebuilding landmark image-generation ideas to understand the mechanics, not just the outputs.
+    paper_url: https://arxiv.org/
+    code_url:
+    demo_url:

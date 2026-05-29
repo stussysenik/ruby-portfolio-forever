@@ -1,0 +1,21 @@
+title: Likes
+summary: Ongoing interests that shape the work even when they are not the headline project surface.
+groups:
+  - title: Books
+    order: 0
+    items:
+      - Interface culture
+      - Visual systems
+      - Cinema
+  - title: Tools
+    order: 1
+    items:
+      - Svelte
+      - Astro
+      - Convex
+  - title: Habits
+    order: 2
+    items:
+      - Archiving
+      - Iteration
+      - Public experiments

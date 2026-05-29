@@ -1,0 +1,189 @@
+<!-- BEGIN app/views/layouts/application.html.erb
+--><!DOCTYPE html>
+<html>
+  <head>
+    <title>Terminal | Stussy Senik</title>
+    <meta name="description" content="Command-surface route for navigating the Rails portfolio through a lightweight local shell.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ruby Portfolio Forever">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="yXhlyH_Y9nKiEJ1ksiUd_Fy-Q2gh5MAMQ2CI-Xicy73gvoc61Oq8fBTDDklY3mAsF8mSxXwo8JOYyapzV3_EeA" />
+    
+
+    
+
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="stylesheet" href="/assets/application-43786f91.css" data-turbo-track="reload" />
+    <script src="/assets/application-332991a0.js" data-turbo-track="reload" type="module"></script>
+  </head>
+
+  <body class="secondary terminal">
+    <div class="site-shell">
+      <aside class="site-rail">
+        <div class="site-rail__group">
+          <a href="/" class="site-wordmark">STUSSY SENIK</a>
+          <p class="site-rail__role">Creative technologist and design engineer</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/" class="site-nav__link">
+              <span>Home</span>
+              <span class="site-nav__path">/</span>
+            </a>
+            <a href="/works" class="site-nav__link">
+              <span>Works</span>
+              <span class="site-nav__path">/works</span>
+            </a>
+            <a href="/cv" class="site-nav__link">
+              <span>CV</span>
+              <span class="site-nav__path">/cv</span>
+            </a>
+            <a href="/process" class="site-nav__link">
+              <span>Process</span>
+              <span class="site-nav__path">/process</span>
+            </a>
+            <a href="/blog" class="site-nav__link">
+              <span>Blog</span>
+              <span class="site-nav__path">/blog</span>
+            </a>
+        </nav>
+
+        <dl class="site-meta">
+          <div>
+            <dt>Base</dt>
+            <dd>Prague, remote-friendly</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Available for projects</dd>
+          </div>
+        </dl>
+
+        <div class="site-connections">
+            <a href="mailto:hello@portfolio-forever.com" >
+              <span>Email</span>
+              <span></span>
+            </a>
+            <a href="https://github.com/stussysenik" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>GitHub</span>
+              <span>github.com</span>
+            </a>
+            <a href="https://linkedin.com/in/mxzou" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>LinkedIn</span>
+              <span>linkedin.com</span>
+            </a>
+            <a href="https://instagram.com/mx.zou" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>Instagram</span>
+              <span>instagram.com</span>
+            </a>
+        </div>
+      </aside>
+
+      <div class="site-frame">
+        <header class="site-mobile">
+          <a href="/" class="site-mobile__wordmark">STUSSY SENIK</a>
+          <details class="site-mobile__menu">
+            <summary>Menu</summary>
+            <nav aria-label="Mobile">
+                <a href="/">Home</a>
+                <a href="/works">Works</a>
+                <a href="/cv">CV</a>
+                <a href="/process">Process</a>
+                <a href="/blog">Blog</a>
+            </nav>
+          </details>
+        </header>
+
+        <main class="page-shell">
+          <!-- BEGIN app/views/secondary/terminal.html.erb
+-->
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Terminal</p>
+      <h1 class="page-title">Portfolio terminal</h1>
+      <p class="lede">Command-surface route for navigating the Rails portfolio through a lightweight local shell.</p>
+
+      <div class="pill-row">
+        <span class="chip">local command registry</span>
+        <span class="chip">no external runtime</span>
+        <span class="chip">8 routes indexed</span>
+      </div>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Quick commands</p>
+      <div class="stack-list">
+          <div>
+            <p class="meta-label">help</p>
+            <p class="section-copy">List supported commands.</p>
+          </div>
+          <div>
+            <p class="meta-label">ls</p>
+            <p class="section-copy">Show available public routes.</p>
+          </div>
+          <div>
+            <p class="meta-label">open &lt;route&gt;</p>
+            <p class="section-copy">Navigate to a named route or path.</p>
+          </div>
+          <div>
+            <p class="meta-label">whoami</p>
+            <p class="section-copy">Print profile context.</p>
+          </div>
+      </div>
+    </aside>
+  </div>
+
+  <section
+    class="terminal-shell panel"
+    data-controller="terminal"
+    data-terminal-config-value="{&quot;promptPath&quot;:&quot;~/portfolio&quot;,&quot;introLines&quot;:[&quot;Portfolio Terminal v3.0&quot;,&quot;Use `help` to list commands or `open works` to jump to the main proof surface.&quot;],&quot;whoami&quot;:[&quot;Creative technologist and design engineer.&quot;,&quot;Building interfaces, editorial systems, and interaction-heavy prototypes from Prague.&quot;,&quot;Current Rails build keeps the public route set file-backed and directly verifiable.&quot;],&quot;commands&quot;:[{&quot;name&quot;:&quot;help&quot;,&quot;usage&quot;:&quot;help&quot;,&quot;description&quot;:&quot;List supported commands.&quot;},{&quot;name&quot;:&quot;ls&quot;,&quot;usage&quot;:&quot;ls&quot;,&quot;description&quot;:&quot;Show available public routes.&quot;},{&quot;name&quot;:&quot;open&quot;,&quot;usage&quot;:&quot;open \u003croute\u003e&quot;,&quot;description&quot;:&quot;Navigate to a named route or path.&quot;},{&quot;name&quot;:&quot;whoami&quot;,&quot;usage&quot;:&quot;whoami&quot;,&quot;description&quot;:&quot;Print profile context.&quot;},{&quot;name&quot;:&quot;pwd&quot;,&quot;usage&quot;:&quot;pwd&quot;,&quot;description&quot;:&quot;Show the current terminal path.&quot;},{&quot;name&quot;:&quot;clear&quot;,&quot;usage&quot;:&quot;clear&quot;,&quot;description&quot;:&quot;Clear terminal history.&quot;}],&quot;quickLinks&quot;:[{&quot;label&quot;:&quot;home&quot;,&quot;path&quot;:&quot;/&quot;,&quot;description&quot;:&quot;Main index and selected works.&quot;},{&quot;label&quot;:&quot;works&quot;,&quot;path&quot;:&quot;/works&quot;,&quot;description&quot;:&quot;Main proof ledger and case pages.&quot;},{&quot;label&quot;:&quot;cv&quot;,&quot;path&quot;:&quot;/cv&quot;,&quot;description&quot;:&quot;Experience timeline and contact.&quot;},{&quot;label&quot;:&quot;process&quot;,&quot;path&quot;:&quot;/process&quot;,&quot;description&quot;:&quot;Short methodology route.&quot;},{&quot;label&quot;:&quot;blog&quot;,&quot;path&quot;:&quot;/blog&quot;,&quot;description&quot;:&quot;File-backed notes and references.&quot;},{&quot;label&quot;:&quot;academia&quot;,&quot;path&quot;:&quot;/academia&quot;,&quot;description&quot;:&quot;Research and rebuilds.&quot;},{&quot;label&quot;:&quot;likes&quot;,&quot;path&quot;:&quot;/likes&quot;,&quot;description&quot;:&quot;Ongoing interests and habits.&quot;},{&quot;label&quot;:&quot;gifts&quot;,&quot;path&quot;:&quot;/gifts&quot;,&quot;description&quot;:&quot;Open exchange route.&quot;}],&quot;neofetchFields&quot;:[{&quot;label&quot;:&quot;role&quot;,&quot;value&quot;:&quot;Creative technologist · Design engineer&quot;},{&quot;label&quot;:&quot;base&quot;,&quot;value&quot;:&quot;Prague / remote-friendly&quot;},{&quot;label&quot;:&quot;focus&quot;,&quot;value&quot;:&quot;works, editorial systems, interaction prototypes&quot;},{&quot;label&quot;:&quot;stack&quot;,&quot;value&quot;:&quot;Rails 8, ERB, Stimulus, YAML&quot;}]}"
+  >
+    <pre class="terminal-shell__logo">███████╗████████╗██╗   ██╗███████╗███████╗██╗   ██╗
+██╔════╝╚══██╔══╝██║   ██║██╔════╝██╔════╝╚██╗ ██╔╝
+███████╗   ██║   ██║   ██║███████╗███████╗ ╚████╔╝
+╚════██║   ██║   ██║   ██║╚════██║╚════██║  ╚██╔╝
+███████║   ██║   ╚██████╔╝███████║███████║   ██║
+╚══════╝   ╚═╝    ╚═════╝ ╚══════╝╚══════╝   ╚═╝</pre>
+    <div class="terminal-shell__viewport" data-terminal-target="history" aria-live="polite"></div>
+    <form class="terminal-shell__form" data-action="submit->terminal#submit">
+      <label class="terminal-shell__prompt" for="terminal-command">
+        <span>~/portfolio $</span>
+      </label>
+      <input
+        id="terminal-command"
+        type="text"
+        class="terminal-shell__input"
+        placeholder="help"
+        autocomplete="off"
+        spellcheck="false"
+        data-terminal-target="input"
+        data-action="keydown->terminal#onKeydown"
+      >
+    </form>
+  </section>
+</section>
+<!-- END app/views/secondary/terminal.html.erb -->
+        </main>
+
+        <footer class="footer-bar">
+          <div class="footer-bar__status">
+            <span class="footer-bar__dot" aria-hidden="true"></span>
+            <span>employer-facing routes live</span>
+          </div>
+          <div class="footer-bar__edition">
+            <span>made in prague / remote-friendly</span>
+            <a href="/admin">editorial</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
+<!-- END app/views/layouts/application.html.erb -->

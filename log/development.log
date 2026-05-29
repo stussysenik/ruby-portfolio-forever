@@ -1,0 +1,944 @@
+Started GET "/" for ::1 at 2026-04-20 22:39:50 +0200
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RubyPortfolioForever'*/[0m
+Processing by PagesController#home as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.0ms | GC: 0.0ms)
+Completed 200 OK in 45ms (Views: 10.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.4ms)
+
+
+Started GET "/cv" for ::1 at 2026-04-20 22:40:01 +0200
+Processing by PagesController#cv as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.4ms | GC: 0.5ms)
+Completed 200 OK in 41ms (Views: 14.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 17.8ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:40:02 +0200
+Processing by WorksController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 1.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.2ms | GC: 0.4ms)
+Completed 200 OK in 9ms (Views: 4.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/cv" for ::1 at 2026-04-20 22:40:03 +0200
+Processing by PagesController#cv as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.5ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 2.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/typewriter" for ::1 at 2026-04-20 22:45:38 +0200
+Processing by WorksController#show as HTML
+  Parameters: {"slug"=>"typewriter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.5ms | GC: 0.1ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.9ms | GC: 0.1ms)
+Completed 200 OK in 3ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:45:52 +0200
+Processing by WorksController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.8ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cv" for ::1 at 2026-04-20 22:45:52 +0200
+Processing by PagesController#cv as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.1ms | GC: 4.4ms)
+Completed 200 OK in 7ms (Views: 5.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 4.4ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:45:55 +0200
+Processing by WorksController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.8ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:47:43 +0200
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RubyPortfolioForever'*/[0m
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.7ms | GC: 0.0ms)
+Completed 200 OK in 15ms (Views: 6.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:48:12 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 0.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 8.1ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:48:13 +0200
+Processing by WorksController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.6ms | GC: 0.1ms)
+Completed 200 OK in 5ms (Views: 2.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/cv" for ::1 at 2026-04-20 22:48:13 +0200
+Processing by PagesController#cv as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.0ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/process" for ::1 at 2026-04-20 22:48:14 +0200
+Processing by PagesController#workflow as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/process.html.erb within layouts/application
+  Rendered pages/process.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.7ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:48:19 +0200
+Processing by WorksController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.8ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/admin" for ::1 at 2026-04-20 22:48:19 +0200
+Processing by AdminController#show as */*
+  Rendering layout layouts/application.html.erb
+  Rendering admin/show.html.erb within layouts/application
+  Rendered admin/show.html.erb within layouts/application (Duration: 1.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.8ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 2.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/blog" for ::1 at 2026-04-20 22:48:20 +0200
+Processing by BlogController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering blog/index.html.erb within layouts/application
+  Rendered blog/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.8ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/terminal" for ::1 at 2026-04-20 22:48:54 +0200
+Processing by SecondaryController#terminal as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/terminal.html.erb within layouts/application
+  Rendered secondary/terminal.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.7ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 5.9ms)
+
+
+Started GET "/academia" for ::1 at 2026-04-20 22:48:54 +0200
+Processing by SecondaryController#academia as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/academia.html.erb within layouts/application
+  Rendered secondary/academia.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.7ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 0.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/admin" for ::1 at 2026-04-20 22:50:11 +0200
+Processing by AdminController#show as */*
+  Rendering layout layouts/application.html.erb
+  Rendering admin/show.html.erb within layouts/application
+  Rendered admin/show.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Writing application-ba930716.js.map
+Writing application-9a1644a7.css
+Writing application-332991a0.js
+Writing application.sass-1fe1cad9.scss
+Started GET "/" for ::1 at 2026-04-20 22:53:38 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.3ms | GC: 0.2ms)
+Completed 200 OK in 12ms (Views: 3.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 4.6ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:54:07 +0200
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RubyPortfolioForever'*/[0m
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.8ms | GC: 0.0ms)
+Completed 200 OK in 15ms (Views: 6.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:54:07 +0200
+Processing by WorksController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.3ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 1.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/admin" for ::1 at 2026-04-20 22:54:08 +0200
+Processing by AdminController#show as */*
+  Rendering layout layouts/application.html.erb
+  Rendering admin/show.html.erb within layouts/application
+  Rendered admin/show.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.2ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 1.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:54:14 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:54:15 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.5ms)
+
+
+Writing application-43786f91.css
+Writing application.sass-640b41d4.scss
+Started GET "/" for ::1 at 2026-04-20 22:55:26 +0200
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RubyPortfolioForever'*/[0m
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.7ms | GC: 0.0ms)
+Completed 200 OK in 15ms (Views: 6.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:55:27 +0200
+Processing by WorksController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.3ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 1.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/admin" for ::1 at 2026-04-20 22:55:27 +0200
+Processing by AdminController#show as */*
+  Rendering layout layouts/application.html.erb
+  Rendering admin/show.html.erb within layouts/application
+  Rendered admin/show.html.erb within layouts/application (Duration: 0.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.3ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 1.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/cv" for ::1 at 2026-04-20 22:55:28 +0200
+Processing by PagesController#cv as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.9ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.7ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 0.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/works" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by WorksController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.8ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/cv" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by PagesController#cv as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/process" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by PagesController#workflow as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/process.html.erb within layouts/application
+  Rendered pages/process.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 0.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/blog" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by BlogController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering blog/index.html.erb within layouts/application
+  Rendered blog/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 1.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/terminal" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by SecondaryController#terminal as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/terminal.html.erb within layouts/application
+  Rendered secondary/terminal.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 1.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 5.3ms)
+
+
+Started GET "/academia" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by SecondaryController#academia as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/academia.html.erb within layouts/application
+  Rendered secondary/academia.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/likes" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by SecondaryController#likes as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/likes.html.erb within layouts/application
+  Rendered secondary/likes.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/gifts" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by SecondaryController#gifts as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/gifts.html.erb within layouts/application
+  Rendered secondary/gifts.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/admin" for ::1 at 2026-04-20 22:55:43 +0200
+Processing by AdminController#show as */*
+  Rendering layout layouts/application.html.erb
+  Rendering admin/show.html.erb within layouts/application
+  Rendered admin/show.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 0.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/works/curate-your-own-network" for ::1 at 2026-04-20 22:55:44 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"curate-your-own-network"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.8ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 1.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/works/ipod-emulator" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"ipod-emulator"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/spinning-wheel-filter" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"spinning-wheel-filter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/uyr-problem" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"uyr-problem"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 4.1ms)
+
+
+Started GET "/works/creative-block" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"creative-block"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/byoa" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"byoa"}
+Completed 404 Not Found in 2ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+  
+ActionController::RoutingError (Not Found):
+  
+app/models/content/repository.rb:76:in `find_work!'
+app/controllers/works_controller.rb:8:in `show'
+Started GET "/works/wavelength-radio" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"wavelength-radio"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/bboy-filter" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"bboy-filter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.7ms)
+
+
+Started GET "/works/ph-213" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"ph-213"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/works/dvd-corner" for ::1 at 2026-04-20 22:55:45 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"dvd-corner"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 4ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/works" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cv" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by PagesController#cv as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/process" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by PagesController#workflow as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/process.html.erb within layouts/application
+  Rendered pages/process.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/blog" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by BlogController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering blog/index.html.erb within layouts/application
+  Rendered blog/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/terminal" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by SecondaryController#terminal as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/terminal.html.erb within layouts/application
+  Rendered secondary/terminal.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/academia" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by SecondaryController#academia as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/academia.html.erb within layouts/application
+  Rendered secondary/academia.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/likes" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by SecondaryController#likes as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/likes.html.erb within layouts/application
+  Rendered secondary/likes.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/gifts" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by SecondaryController#gifts as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/gifts.html.erb within layouts/application
+  Rendered secondary/gifts.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/admin" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by AdminController#show as */*
+  Rendering layout layouts/application.html.erb
+  Rendering admin/show.html.erb within layouts/application
+  Rendered admin/show.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/curate-your-own-network" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"curate-your-own-network"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/ipod-emulator" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"ipod-emulator"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/spinning-wheel-filter" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"spinning-wheel-filter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/works/uyr-problem" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"uyr-problem"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/infinite-checklist" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"infinite-checklist"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/works/typewriter" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"typewriter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.1ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/works/creative-block" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"creative-block"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/bboy-filter" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"bboy-filter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/ph-213" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"ph-213"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/dvd-corner" for 127.0.0.1 at 2026-04-20 22:56:08 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"dvd-corner"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/wavelength-radio" for 127.0.0.1 at 2026-04-20 22:56:09 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"wavelength-radio"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/blog/2026-04-20-reference-superset" for 127.0.0.1 at 2026-04-20 22:56:09 +0200
+Processing by BlogController#show as */*
+  Parameters: {"slug"=>"2026-04-20-reference-superset"}
+Completed 404 Not Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
+  
+ActionController::RoutingError (Not Found):
+  
+app/models/content/repository.rb:80:in `find_post!'
+app/controllers/blog_controller.rb:7:in `show'
+Started GET "/blog/2026-04-20-file-first-editorial" for 127.0.0.1 at 2026-04-20 22:56:09 +0200
+Processing by BlogController#show as */*
+  Parameters: {"slug"=>"2026-04-20-file-first-editorial"}
+Completed 404 Not Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionController::RoutingError (Not Found):
+  
+app/models/content/repository.rb:80:in `find_post!'
+app/controllers/blog_controller.rb:7:in `show'
+Started GET "/blog/2026-04-20-employer-facing-mvp" for 127.0.0.1 at 2026-04-20 22:56:09 +0200
+Processing by BlogController#show as */*
+  Parameters: {"slug"=>"2026-04-20-employer-facing-mvp"}
+Completed 404 Not Found in 1ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+  
+ActionController::RoutingError (Not Found):
+  
+app/models/content/repository.rb:80:in `find_post!'
+app/controllers/blog_controller.rb:7:in `show'
+Started GET "/" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.8ms | GC: 0.2ms)
+Completed 200 OK in 4ms (Views: 1.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering works/index.html.erb within layouts/application
+  Rendered works/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.7ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/cv" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by PagesController#cv as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/cv.html.erb within layouts/application
+  Rendered pages/cv.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/process" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by PagesController#workflow as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/process.html.erb within layouts/application
+  Rendered pages/process.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/blog" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by BlogController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering blog/index.html.erb within layouts/application
+  Rendered blog/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/terminal" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by SecondaryController#terminal as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/terminal.html.erb within layouts/application
+  Rendered secondary/terminal.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/academia" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by SecondaryController#academia as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/academia.html.erb within layouts/application
+  Rendered secondary/academia.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/likes" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by SecondaryController#likes as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/likes.html.erb within layouts/application
+  Rendered secondary/likes.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 1ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/gifts" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by SecondaryController#gifts as */*
+  Rendering layout layouts/application.html.erb
+  Rendering secondary/gifts.html.erb within layouts/application
+  Rendered secondary/gifts.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.4ms | GC: 0.2ms)
+Completed 200 OK in 1ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/admin" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by AdminController#show as */*
+  Rendering layout layouts/application.html.erb
+  Rendering admin/show.html.erb within layouts/application
+  Rendered admin/show.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.5ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/curate-your-own-network" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"curate-your-own-network"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/ipod-emulator" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"ipod-emulator"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/spinning-wheel-filter" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"spinning-wheel-filter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/uyr-problem" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"uyr-problem"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/works/infinite-checklist" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"infinite-checklist"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/typewriter" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"typewriter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/creative-block" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"creative-block"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/works/bboy-filter" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"bboy-filter"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/ph-213" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"ph-213"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/works/dvd-corner" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"dvd-corner"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/works/wavelength-radio" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by WorksController#show as */*
+  Parameters: {"slug"=>"wavelength-radio"}
+  Rendering layout layouts/application.html.erb
+  Rendering works/show.html.erb within layouts/application
+  Rendered works/show.html.erb within layouts/application (Duration: 0.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.3ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/blog/reference-superset" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by BlogController#show as */*
+  Parameters: {"slug"=>"reference-superset"}
+  Rendering layout layouts/application.html.erb
+  Rendering blog/show.html.erb within layouts/application
+  Rendered blog/show.html.erb within layouts/application (Duration: 45.1ms | GC: 0.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 45.6ms | GC: 0.2ms)
+Completed 200 OK in 47ms (Views: 45.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/blog/file-first-editorial" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by BlogController#show as */*
+  Parameters: {"slug"=>"file-first-editorial"}
+  Rendering layout layouts/application.html.erb
+  Rendering blog/show.html.erb within layouts/application
+  Rendered blog/show.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.7ms | GC: 0.0ms)
+Completed 200 OK in 2ms (Views: 0.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/blog/employer-facing-content-verified-mvp" for 127.0.0.1 at 2026-04-20 22:56:29 +0200
+Processing by BlogController#show as */*
+  Parameters: {"slug"=>"employer-facing-content-verified-mvp"}
+  Rendering layout layouts/application.html.erb
+  Rendering blog/show.html.erb within layouts/application
+  Rendered blog/show.html.erb within layouts/application (Duration: 10.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.2ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 11.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:57:56 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.0ms | GC: 0.2ms)
+Completed 200 OK in 4ms (Views: 1.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/" for ::1 at 2026-04-20 22:57:56 +0200
+Processing by PagesController#home as */*
+  Rendering layout layouts/application.html.erb
+  Rendering pages/home.html.erb within layouts/application
+  Rendered pages/home.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 0.6ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 0.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 1.1ms)
+
+

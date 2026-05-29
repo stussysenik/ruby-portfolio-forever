@@ -1,0 +1,19 @@
+<% content_for :title, @post.title %>
+<% content_for :meta_description, @post.excerpt %>
+
+<article class="page-stack">
+  <header class="section-block stack-list">
+    <p class="eyebrow"><%= @post.published_at.strftime("%b %-d, %Y") %></p>
+    <h1 class="page-title"><%= @post.title %></h1>
+    <p class="lede"><%= @post.excerpt %></p>
+    <div class="pill-row">
+      <% @post.source_documents.each do |document| %>
+        <span class="chip"><%= document %></span>
+      <% end %>
+    </div>
+  </header>
+
+  <section class="blog-prose">
+    <%= markdown_to_html(@post.body) %>
+  </section>
+</article>

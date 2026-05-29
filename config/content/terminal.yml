@@ -1,0 +1,70 @@
+title: Portfolio terminal
+summary: Command-surface route for navigating the Rails portfolio through a lightweight local shell.
+prompt_path: "~/portfolio"
+ascii_logo: |2-
+  ███████╗████████╗██╗   ██╗███████╗███████╗██╗   ██╗
+  ██╔════╝╚══██╔══╝██║   ██║██╔════╝██╔════╝╚██╗ ██╔╝
+  ███████╗   ██║   ██║   ██║███████╗███████╗ ╚████╔╝
+  ╚════██║   ██║   ██║   ██║╚════██║╚════██║  ╚██╔╝
+  ███████║   ██║   ╚██████╔╝███████║███████║   ██║
+  ╚══════╝   ╚═╝    ╚═════╝ ╚══════╝╚══════╝   ╚═╝
+intro_lines:
+  - "Portfolio Terminal v3.0"
+  - "Use `help` to list commands or `open works` to jump to the main proof surface."
+whoami:
+  - Creative technologist and design engineer.
+  - Building interfaces, editorial systems, and interaction-heavy prototypes from Prague.
+  - Current Rails build keeps the public route set file-backed and directly verifiable.
+neofetch_fields:
+  - label: role
+    value: Creative technologist · Design engineer
+  - label: base
+    value: Prague / remote-friendly
+  - label: focus
+    value: works, editorial systems, interaction prototypes
+  - label: stack
+    value: Rails 8, ERB, Stimulus, YAML
+commands:
+  - name: help
+    usage: help
+    description: List supported commands.
+  - name: ls
+    usage: ls
+    description: Show available public routes.
+  - name: open
+    usage: open <route>
+    description: Navigate to a named route or path.
+  - name: whoami
+    usage: whoami
+    description: Print profile context.
+  - name: pwd
+    usage: pwd
+    description: Show the current terminal path.
+  - name: clear
+    usage: clear
+    description: Clear terminal history.
+quick_links:
+  - label: home
+    path: /
+    description: Main index and selected works.
+  - label: works
+    path: /works
+    description: Main proof ledger and case pages.
+  - label: cv
+    path: /cv
+    description: Experience timeline and contact.
+  - label: process
+    path: /process
+    description: Short methodology route.
+  - label: blog
+    path: /blog
+    description: File-backed notes and references.
+  - label: academia
+    path: /academia
+    description: Research and rebuilds.
+  - label: likes
+    path: /likes
+    description: Ongoing interests and habits.
+  - label: gifts
+    path: /gifts
+    description: Open exchange route.

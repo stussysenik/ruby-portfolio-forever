@@ -1,0 +1,54 @@
+<% content_for :title, "Terminal" %>
+<% content_for :meta_description, @terminal_config.summary %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Terminal</p>
+      <h1 class="page-title"><%= @terminal_config.title %></h1>
+      <p class="lede"><%= @terminal_config.summary %></p>
+
+      <div class="pill-row">
+        <span class="chip">local command registry</span>
+        <span class="chip">no external runtime</span>
+        <span class="chip"><%= @terminal_config.quick_links.length %> routes indexed</span>
+      </div>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Quick commands</p>
+      <div class="stack-list">
+        <% @terminal_config.commands.first(4).each do |command| %>
+          <div>
+            <p class="meta-label"><%= command.usage %></p>
+            <p class="section-copy"><%= command.description %></p>
+          </div>
+        <% end %>
+      </div>
+    </aside>
+  </div>
+
+  <section
+    class="terminal-shell panel"
+    data-controller="terminal"
+    data-terminal-config-value="<%= json_escape(@terminal_payload.to_json) %>"
+  >
+    <pre class="terminal-shell__logo"><%= @terminal_config.ascii_logo %></pre>
+    <div class="terminal-shell__viewport" data-terminal-target="history" aria-live="polite"></div>
+    <form class="terminal-shell__form" data-action="submit->terminal#submit">
+      <label class="terminal-shell__prompt" for="terminal-command">
+        <span><%= @terminal_config.prompt_path %> $</span>
+      </label>
+      <input
+        id="terminal-command"
+        type="text"
+        class="terminal-shell__input"
+        placeholder="help"
+        autocomplete="off"
+        spellcheck="false"
+        data-terminal-target="input"
+        data-action="keydown->terminal#onKeydown"
+      >
+    </form>
+  </section>
+</section>

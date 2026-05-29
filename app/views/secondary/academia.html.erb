@@ -1,0 +1,38 @@
+<% content_for :title, "Academia" %>
+<% content_for :meta_description, @academia_page.fetch("summary") %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Academia</p>
+      <h1 class="page-title"><%= @academia_page.fetch("title") %></h1>
+      <p class="lede"><%= @academia_page.fetch("summary") %></p>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Route status</p>
+      <p class="section-copy">This route is file-backed in the Rails app now. It carries only entries that exist in the legacy portfolio source material.</p>
+    </aside>
+  </div>
+
+  <section class="page-stack">
+    <% @academic_entries.each do |entry| %>
+      <article class="panel academic-card">
+        <div class="academic-card__header">
+          <div>
+            <p class="eyebrow">Research entry</p>
+            <h2 class="section-title"><%= entry.title %></h2>
+          </div>
+          <span class="chip"><%= entry.year %></span>
+        </div>
+        <p class="section-copy"><strong><%= entry.authors %></strong><% if entry.venue.present? %> / <%= entry.venue %><% end %></p>
+        <p class="section-copy"><%= entry.description %></p>
+        <div class="button-row">
+          <% entry.links.each do |label, href| %>
+            <a href="<%= href %>" class="button-link"><%= label %></a>
+          <% end %>
+        </div>
+      </article>
+    <% end %>
+  </section>
+</section>

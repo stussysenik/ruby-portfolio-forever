@@ -1,0 +1,254 @@
+works:
+  - slug: curate-your-own-network
+    title: mymind.com clone
+    client: Personal software
+    year: "2026.01"
+    status: Live
+    category: Curation tool
+    kicker: Personal software
+    summary: A personal curation tool for collecting references, fragments, and internet residue without killing the pleasure of browsing.
+    accent: "#c65d21"
+    stack:
+      - TypeScript
+      - Svelte
+      - Curation
+    outcomes:
+      - Fast capture
+      - Soft organization
+      - Personal archive
+    live_url: https://curate-your-own-network.stussysenik.com
+    embed_url:
+    preview_image: /previews/curate-your-own-network.png
+    preview_video:
+    featured: true
+    proof_note: "Keeps the portfolio honest about range: product thinking, editorial tone, and a small tool that is already live."
+  - slug: ipod-emulator
+    title: iPod emulator
+    client: Interface study
+    year: "2026.01"
+    status: Live
+    category: Interface study
+    kicker: Interface study
+    summary: A faithful reconstruction of the iPod interaction model, built around feel, memory, and the friction of old hardware.
+    accent: "#8a8f96"
+    stack:
+      - JavaScript
+      - WebGL
+      - Interaction
+    outcomes:
+      - Device fidelity
+      - Tactile recall
+      - Retro UI study
+    live_url: https://ipod-music.vercel.app
+    embed_url: https://ipod-music.vercel.app
+    preview_image: /previews/ipod-emulator.png
+    preview_video: /videos/ipod-emulator.mp4
+    featured: true
+    proof_note: "Strong showcase behavior for the home and works routes because the motion and interaction read immediately."
+  - slug: spinning-wheel-filter
+    title: spinning wheel AR face filter lottery
+    client: AR/XR experiment
+    year: "2026.01"
+    status: Live
+    category: AR / XR
+    kicker: AR/XR experiment
+    summary: A social filter that turns the face into a game surface, mixing chance, reaction, and camera-native spectacle.
+    accent: "#0d8f95"
+    stack:
+      - JavaScript
+      - AR
+      - Realtime
+    outcomes:
+      - Camera play
+      - Lottery mechanic
+      - Shareable loop
+    live_url: https://spinning-wheel-filter.vercel.app
+    embed_url: https://spinning-wheel-filter.vercel.app
+    preview_image: /previews/spinning-wheel-ar-face-filter-lottery.png
+    preview_video: /videos/spinning-wheel-ar-face-filter-lottery.mp4
+    featured: true
+    proof_note: "Carries the more energetic reference behavior without turning the whole site into a novelty surface."
+  - slug: uyr-problem
+    title: uyr-problem
+    client: Tool
+    year: "2025.12"
+    status: Live
+    category: Utility
+    kicker: Tool
+    summary: A stripped-back utility for reframing the problem before committing to the solution.
+    accent: "#7b848f"
+    stack:
+      - JavaScript
+      - UX writing
+      - Tooling
+    outcomes:
+      - Problem framing
+      - Fast utility
+      - Direct interaction
+    live_url: https://uyr-problem.vercel.app
+    embed_url: https://uyr-problem.vercel.app
+    preview_image: /previews/uyr-problem.png
+    preview_video: /videos/uyr-problem.mp4
+    featured: false
+    proof_note: "Useful as a low-noise example of direct utility design rather than just visual experimentation."
+  - slug: infinite-checklist
+    title: infinite checklist
+    client: Tool
+    year: "2025.12"
+    status: Live
+    category: Utility
+    kicker: Tool
+    summary: A recursive checklist for work that keeps branching and refuses a neat final state.
+    accent: "#4d7a57"
+    stack:
+      - JavaScript
+      - Nested state
+      - Productivity
+    outcomes:
+      - Infinite depth
+      - Recursive structure
+      - Personal workflow
+    live_url: https://infinite-checklist.vercel.app
+    embed_url: https://infinite-checklist.vercel.app
+    preview_image: /previews/infinite-checklist.png
+    preview_video: /videos/infinite-checklist.mp4
+    featured: false
+    proof_note: "Shows a more systems-minded side of the work without changing the public route priorities."
+  - slug: typewriter
+    title: typewriter that doesn't delete, or can't go back
+    client: Writing tool
+    year: "2025.12"
+    status: Live
+    category: Writing tool
+    kicker: Writing tool
+    summary: A writing constraint that turns the inability to revise into the core interaction.
+    accent: "#a57c18"
+    stack:
+      - JavaScript
+      - Writing
+      - Constraint
+    outcomes:
+      - Constraint-based writing
+      - Attention shaping
+      - Single-purpose tool
+    live_url: https://clean-writer.mxzou.com/
+    embed_url: https://clean-writer.mxzou.com/
+    preview_image: /previews/typewriter-that-doesn-t-delete-or-can-t-go-back.png
+    preview_video: /videos/typewriter-that-doesn-t-delete-or-can-t-go-back.mp4
+    featured: true
+    proof_note: "Preserves the older portfolio’s show-the-thing-running contract with a project that has a clear behavioral hook."
+  - slug: creative-block
+    title: ARE YOU HAVING A CREATIVE BLOCK?
+    client: Interactive piece
+    year: "2025.12"
+    status: Live
+    category: Interactive piece
+    kicker: Interactive piece
+    summary: A blunt interactive surface built around resistance, interruption, and the rituals people use to get moving again.
+    accent: "#136f77"
+    stack:
+      - Interactive art
+      - Writing
+      - Prompting
+    outcomes:
+      - Provocation
+      - Playful friction
+      - Creative prompt
+    live_url: https://creative-block.vercel.app
+    embed_url: https://creative-block.vercel.app
+    preview_image: /previews/are-you-having-a-creative-block.png
+    preview_video: /videos/are-you-having-a-creative-block.mp4
+    featured: false
+    proof_note: "Keeps the range visible while staying secondary to the strongest utility and interface pieces."
+  - slug: bboy-filter
+    title: AR b-boy filter
+    client: AR/XR experiment
+    year: "2025.12"
+    status: Live
+    category: AR / XR
+    kicker: AR/XR experiment
+    summary: A movement-led face filter that pushes performance and character through an augmented lens.
+    accent: "#d7a9bb"
+    stack:
+      - AR
+      - Motion
+      - Social camera
+    outcomes:
+      - Character performance
+      - Mobile spectacle
+      - Realtime response
+    live_url: https://bboy-filter.vercel.app
+    embed_url: https://bboy-filter.vercel.app
+    preview_image: /previews/ar-b-boy-filter.png
+    preview_video: /videos/ar-b-boy-filter.mp4
+    featured: false
+    proof_note: "Keeps the camera-native performance side of the portfolio visible without forcing it into the main employer summary."
+  - slug: ph-213
+    title: PH-213 - Electricity, Current and Magnetism concepts viz
+    client: Physics visualization
+    year: "2024.11"
+    status: Live
+    category: Visualization
+    kicker: Physics visualization
+    summary: A visualization-driven approach to physics concepts, translating abstract fields and currents into direct interactive intuition.
+    accent: "#39d04f"
+    stack:
+      - Science
+      - Visualization
+      - Education
+    outcomes:
+      - Concept clarity
+      - Interactive learning
+      - Physics diagrams
+    live_url: https://ph213.vercel.app
+    embed_url: https://ph213.vercel.app
+    preview_image: /previews/ph-213-electricity-current-and-magnetism-concepts-viz.png
+    preview_video: /videos/ph-213-electricity-current-and-magnetism-concepts-viz.mp4
+    featured: false
+    proof_note: "Good evidence of explanation and systems thinking, kept on the works route rather than overloading the homepage."
+  - slug: dvd-corner
+    title: DVD corner video animation
+    client: Interactive art
+    year: "2025.02"
+    status: Live
+    category: Interactive art
+    kicker: Interactive art
+    summary: A tiny piece built around anticipation, repetition, and the satisfaction of a screen-saver-era event.
+    accent: "#a06134"
+    stack:
+      - Three.js
+      - Motion
+      - Nostalgia
+    outcomes:
+      - Ambient loop
+      - Anticipation
+      - Playful obsession
+    live_url: https://dvd-video-animation.vercel.app
+    embed_url: https://dvd-video-animation.vercel.app
+    preview_image: /previews/dvd-corner-video-animation.png
+    preview_video: /videos/dvd-corner-video-animation.mp4
+    featured: false
+    proof_note: "Good small proof of motion taste and execution; secondary, but worth keeping in the public set."
+  - slug: wavelength-radio
+    title: "@WAVELENGTH RADIO"
+    client: Music / community
+    year: "2024.10"
+    status: Live
+    category: Music / community
+    kicker: Music / community
+    summary: An internet radio surface and community signal built around pocket-sized listening and cultural curation.
+    accent: "#9aa0a6"
+    stack:
+      - Audio
+      - Community
+      - Culture
+    outcomes:
+      - Radio identity
+      - Pocket listening
+      - Cultural signal
+    live_url: https://wavelength-radio.vercel.app
+    embed_url: https://wavelength-radio.vercel.app
+    preview_image: /previews/wavelength-radio.png
+    preview_video: /videos/wavelength-radio.mp4
+    featured: false
+    proof_note: "Shows cultural direction and product framing, not just isolated interaction experiments."

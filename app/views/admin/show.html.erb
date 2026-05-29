@@ -1,0 +1,197 @@
+<% content_for :title, "Editorial" %>
+<% content_for :meta_description, "Editorial control surface for the Rails portfolio: edit file paths, add works, publish posts, and track provenance." %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Editorial control</p>
+      <h1 class="page-title">File-first editorial dashboard.</h1>
+      <p class="lede">This route is the operating surface for the submission build: content files, route inventory, works proof, and verification pointers in one place. Sanity remains a documented external lane, not a half-embedded promise inside Rails.</p>
+
+      <div class="pill-row">
+        <span class="chip"><%= @works.length %> works</span>
+        <span class="chip"><%= @posts.length %> posts</span>
+        <span class="chip">file-first editing</span>
+      </div>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Current setup</p>
+      <p class="section-copy">Works, CV, process, shell copy, secondary routes, and provenance all live in <code>config/content</code>. Blog posts live in <code>content/posts</code>.</p>
+      <p class="section-copy">Sanity decision: preserved honestly as an external workflow at <code><%= @provenance.fetch("legacy_studio_path") %></code>, but not embedded into this Rails app for the submission pass.</p>
+      <div class="admin-actions">
+        <span class="chip">bin/dev</span>
+        <span class="chip">zeitwerk:check</span>
+        <span class="chip">assets:precompile</span>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Visual preview</p>
+      <h2 class="section-title">Live route preview — edit YAML, reload, see the surface.</h2>
+      <p class="section-copy">Select a route or a work to render a live preview below. This replaces the Sanity visual-editing surface with a file-first equivalent: change content, refresh the frame, verify before committing.</p>
+    </div>
+
+    <div class="preview-panel" data-controller="preview-panel">
+      <div class="preview-panel__controls">
+        <div class="preview-panel__tabs">
+          <% @preview_routes.each do |route| %>
+            <button type="button"
+              data-preview-panel-target="tab"
+              data-path="<%= route.fetch(:path) %>"
+              data-action="preview-panel#switch">
+              <%= route.fetch(:label) %>
+            </button>
+          <% end %>
+        </div>
+        <div class="preview-panel__selector">
+          <select data-preview-panel-target="workSelect" data-action="preview-panel#selectWork">
+            <option value="">— Preview a work —</option>
+            <% @works.each do |work| %>
+              <option value="<%= work_path(work.slug) %>"><%= work.title %></option>
+            <% end %>
+          </select>
+        </div>
+      </div>
+      <div class="preview-panel__frame">
+        <iframe data-preview-panel-target="frame" src="/" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-grid">
+    <article class="admin-card">
+      <p class="admin-kicker">Profile / shell</p>
+      <h2 class="section-title">Edit the public identity surfaces</h2>
+      <p class="admin-copy">Name, role, summary, contact links, timeline, nav, footer copy, process, and secondary route discovery all live in plain YAML.</p>
+      <ul class="admin-list">
+        <li><code>config/content/site.yml</code></li>
+        <li><code>config/content/profile.yml</code></li>
+        <li><code>config/content/process.yml</code></li>
+      </ul>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Works</p>
+      <h2 class="section-title">Submission works inventory</h2>
+      <p class="admin-copy">The public set now mirrors the restored source-backed inventory. Add or update entries in <code>config/content/works.yml</code>, then pair each one with owned preview media where possible.</p>
+      <div class="pill-row">
+        <span class="chip">proof media</span>
+        <span class="chip">case page</span>
+        <span class="chip">live URL</span>
+        <span class="chip">embed if safe</span>
+      </div>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Blog</p>
+      <h2 class="section-title">Publish a note from one markdown file</h2>
+      <p class="admin-copy">Create a new file inside <code>content/posts</code> using the front matter pattern from the existing posts, or run the rake scaffold task below.</p>
+      <div class="admin-actions">
+        <span class="chip">rake content:new_post[slug]</span>
+      </div>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Routes</p>
+      <h2 class="section-title">Public route inventory</h2>
+      <p class="admin-copy">Primary routes stay employer-focused. Secondary routes are live and editable, but intentionally do not compete with the main rail hierarchy.</p>
+      <div class="secondary-route-list">
+        <% nav_items.each do |route| %>
+          <a href="<%= route.fetch("path") %>" class="secondary-route-list__link">
+            <span><%= route.fetch("label") %></span>
+            <span><%= route.fetch("path") %></span>
+          </a>
+        <% end %>
+        <% secondary_routes.each do |route| %>
+          <a href="<%= route.fetch("path") %>" class="secondary-route-list__link">
+            <span><%= route.fetch("label") %></span>
+            <span><%= route.fetch("path") %></span>
+          </a>
+        <% end %>
+        <a href="/admin" class="secondary-route-list__link">
+          <span>Editorial</span>
+          <span>/admin</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Secondary routes</p>
+      <h2 class="section-title">Edit the broader portfolio surfaces</h2>
+      <p class="admin-copy">Terminal, academia, likes, and gifts are local to this Rails app too. The content is editable alongside the core site files without requiring a separate runtime.</p>
+      <ul class="admin-list">
+        <li><code>config/content/terminal.yml</code></li>
+        <li><code>config/content/academia.yml</code></li>
+        <li><code>config/content/likes.yml</code></li>
+        <li><code>config/content/gifts.yml</code></li>
+      </ul>
+    </article>
+
+    <article class="admin-card">
+      <p class="admin-kicker">Sanity</p>
+      <h2 class="section-title">Explicitly external for now</h2>
+      <p class="admin-copy">The legacy Studio config is preserved and usable, but this build does not claim to have live embedded preview inside Rails. That is a deliberate shipping decision, not unfinished wiring.</p>
+      <ul class="admin-list">
+        <li><code>cd <%= @provenance.fetch("legacy_repo_path") %></code></li>
+        <li><code>bun x sanity dev</code></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Works inventory</p>
+      <h2 class="section-title">Current submission set</h2>
+    </div>
+
+    <div class="work-grid">
+      <% @works.each do |work| %>
+        <article class="work-card">
+          <div class="work-card__media" style="background: color-mix(in srgb, <%= work.accent %> 14%, white 86%);">
+            <% if work.preview_video? %>
+              <video src="<%= work.preview_video %>" poster="<%= work.preview_image %>" autoplay muted loop playsinline></video>
+            <% elsif work.preview_image? %>
+              <img src="<%= work.preview_image %>" alt="<%= work.title %> preview">
+            <% end %>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow"><%= work.slug %></p>
+            <h3 class="card-title"><%= work.title %></h3>
+            <div class="pill-row">
+              <span class="chip"><%= work.year %></span>
+              <span class="chip"><%= work.category %></span>
+              <% if work.embed_url? %>
+                <span class="chip">live-embed ready</span>
+              <% end %>
+            </div>
+            <div class="work-card__actions">
+              <a href="<%= work_path(work.slug) %>" class="button-link">Case</a>
+              <a href="<%= work.live_url %>" class="button-link">Live</a>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Published notes</p>
+      <h2 class="section-title">Current file-backed blog inventory</h2>
+    </div>
+
+    <div class="blog-list">
+      <% @posts.each do |post| %>
+        <article class="post-card">
+          <p class="post-card__meta"><%= post.published_at.strftime("%b %-d, %Y") %></p>
+          <h3 class="card-title"><%= post.title %></h3>
+          <p class="section-copy"><%= post.excerpt %></p>
+          <span class="chip"><%= post.source_path %></span>
+        </article>
+      <% end %>
+    </div>
+  </section>
+</section>

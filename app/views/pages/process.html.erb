@@ -1,0 +1,28 @@
+<% content_for :title, "Process" %>
+<% content_for :meta_description, "How the portfolio work is approached: frame the proof, simplify the system, and ship the route." %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Process</p>
+      <h1 class="page-title"><%= @process_note.title %></h1>
+      <p class="lede"><%= @process_note.summary %></p>
+    </div>
+
+    <aside class="proof-panel">
+      <p class="eyebrow">Loop diagram</p>
+      <pre><%= @process_note.diagram %></pre>
+    </aside>
+  </div>
+
+  <section class="section-block process-list">
+    <% @process_note.steps.each do |step| %>
+      <article class="process-step panel">
+        <p class="eyebrow"><%= step.kicker %></p>
+        <h2 class="section-title"><%= step.title %></h2>
+        <p class="section-copy"><%= step.description %></p>
+        <span class="chip"><%= step.artifact %></span>
+      </article>
+    <% end %>
+  </section>
+</section>

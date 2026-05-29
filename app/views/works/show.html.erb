@@ -1,0 +1,53 @@
+<% content_for :title, @work.title %>
+<% content_for :meta_description, @work.summary %>
+
+<section class="page-stack">
+  <div class="detail-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow"><%= @work.kicker %></p>
+      <h1 class="page-title"><%= @work.title %></h1>
+      <p class="lede"><%= @work.summary %></p>
+
+      <div class="pill-row">
+        <span class="chip"><%= @work.year %></span>
+        <span class="chip"><%= @work.client %></span>
+        <span class="chip"><%= @work.status %></span>
+      </div>
+
+      <div class="button-row">
+        <a href="<%= @work.live_url %>" class="button-link button-link--primary">Open live</a>
+        <a href="/works" class="button-link">Back to works</a>
+      </div>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Why it stays in the set</p>
+      <p class="section-copy"><%= @work.proof_note %></p>
+      <p class="meta-label">Stack</p>
+      <div class="pill-row">
+        <% @work.stack.each do |item| %>
+          <span class="chip"><%= item %></span>
+        <% end %>
+      </div>
+    </aside>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-media">
+      <% if @work.preview_video? %>
+        <video src="<%= @work.preview_video %>" poster="<%= @work.preview_image %>" controls muted playsinline></video>
+      <% elsif @work.preview_image? %>
+        <img src="<%= @work.preview_image %>" alt="<%= @work.title %> preview">
+      <% end %>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Outcomes</p>
+      <ul>
+        <% @work.outcomes.each do |outcome| %>
+          <li><%= outcome %></li>
+        <% end %>
+      </ul>
+    </aside>
+  </div>
+</section>

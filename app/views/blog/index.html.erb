@@ -1,0 +1,34 @@
+<% content_for :title, "Blog" %>
+<% content_for :meta_description, "Editorial notes for the portfolio rebuild, derived from the verified OpenSpec and source repo decisions." %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">Blog</p>
+      <h1 class="page-title">Editorial notes that stay close to the build.</h1>
+      <p class="lede">These posts are file-based by default so you can publish quickly, and each one points back to the source documents it was adapted from.</p>
+    </div>
+
+    <aside class="detail-panel">
+      <p class="eyebrow">Workflow</p>
+      <p class="section-copy">Posts live in <code>content/posts</code>. Add a new file, reload the route, and the index updates without touching templates.</p>
+      <div class="button-row">
+        <a href="/admin" class="button-link">Open editorial</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="blog-list">
+    <% @posts.each do |post| %>
+      <article class="post-card">
+        <p class="post-card__meta"><%= post.published_at.strftime("%b %-d, %Y") %></p>
+        <h2 class="post-title"><a href="<%= blog_post_path(post.slug) %>"><%= post.title %></a></h2>
+        <p class="section-copy"><%= post.excerpt %></p>
+        <div class="work-card__actions">
+          <a href="<%= blog_post_path(post.slug) %>" class="button-link">Read note</a>
+          <span class="chip"><%= post.source_path %></span>
+        </div>
+      </article>
+    <% end %>
+  </section>
+</section>

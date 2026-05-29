@@ -1,0 +1,120 @@
+<% content_for :title, "Portfolio" %>
+<% content_for :meta_description, site_content.fetch("description") %>
+
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow"><%= site_content.fetch("eyebrow") %></p>
+      <h1 class="page-title"><%= profile.name %></h1>
+      <p class="lede"><%= profile.hero_summary %></p>
+
+      <div class="pill-row">
+        <span class="chip"><%= profile.location %></span>
+        <span class="chip"><%= profile.status %></span>
+        <span class="chip"><%= @all_works.length %> works indexed</span>
+      </div>
+
+      <div class="button-row">
+        <a href="/works" class="button-link button-link--primary">Open works</a>
+        <a href="/cv" class="button-link">Open CV</a>
+        <a href="/process" class="button-link">Open process</a>
+      </div>
+    </div>
+
+    <aside class="proof-panel" data-controller="proof-panel">
+      <p class="eyebrow">Proof surface</p>
+      <div class="proof-panel__tabs">
+        <button type="button" data-proof-panel-target="tab" data-panel="donut" data-action="proof-panel#switch">ASCII donut</button>
+        <button type="button" data-proof-panel-target="tab" data-panel="source" data-action="proof-panel#switch">YAML source</button>
+      </div>
+
+      <pre data-proof-panel-target="panel" data-panel="donut"><%= site_content.fetch("ascii_donut") %></pre>
+      <pre data-proof-panel-target="panel" data-panel="source"><%= @source_excerpt %></pre>
+    </aside>
+  </div>
+
+  <div class="split-grid">
+    <section class="panel">
+      <p class="eyebrow">Selected works</p>
+      <table class="works-ledger--colorful">
+        <thead>
+          <tr>
+            <th colspan="3"><span style="color: var(--accent); margin-right: 0.4rem;">◆</span> SELECTED WORKS <span style="color: var(--text-muted); margin-left: 0.4rem;">[<%= @featured_works.length %>]</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @featured_works.each do |work| %>
+            <tr style="--row-bg: <%= work.accent %>; --row-text: <%= text_color_for_hex(work.accent) %>;">
+              <td class="work-row__date"><%= work.year %></td>
+              <td class="work-row__main">
+                <strong><a href="<%= work_path(work.slug) %>"><%= work.title %></a></strong>
+                <span><%= work.client %> · <%= work_preview_label(work) %></span>
+              </td>
+              <td class="work-row__actions">
+                <a href="<%= work_path(work.slug) %>">Case</a>
+                <a href="<%= work.live_url %>">Live ↗</a>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="note-panel">
+      <p class="eyebrow">Current frame</p>
+      <h2 class="section-title"><%= site_content.fetch("home_note").fetch("title") %></h2>
+      <% site_content.fetch("home_note").fetch("body").each do |paragraph| %>
+        <p class="section-copy"><%= paragraph %></p>
+      <% end %>
+      <div class="button-row">
+        <a href="/blog" class="button-link">Open blog</a>
+        <a href="/admin" class="button-link">Open editorial</a>
+      </div>
+      <div class="secondary-route-list">
+        <% secondary_routes.each do |route| %>
+          <a href="<%= route.fetch("path") %>" class="secondary-route-list__link">
+            <span><%= route.fetch("label") %></span>
+            <span><%= route.fetch("path") %></span>
+          </a>
+        <% end %>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Live proof</p>
+      <h2 class="section-title">Selected surfaces stay visible.</h2>
+      <p class="section-copy">The first pass keeps the index readable and still shows the work running wherever there is real preview media.</p>
+    </div>
+
+    <div class="work-grid">
+      <% @featured_works.first(3).each do |work| %>
+        <article class="work-card work-card--showcase">
+          <div class="work-card__media work-card__media--showcase" style="background: color-mix(in srgb, <%= work.accent %> 18%, white 82%);">
+            <% if work.preview_video? %>
+              <video src="<%= work.preview_video %>" poster="<%= work.preview_image %>" autoplay muted loop playsinline></video>
+            <% elsif work.preview_image? %>
+              <img src="<%= work.preview_image %>" alt="<%= work.title %> preview">
+            <% end %>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow"><%= work.year %> · <%= work.client %></p>
+            <h3 class="card-title"><%= work.title %></h3>
+            <p class="section-copy"><%= work.proof_note %></p>
+            <div class="work-card__stack">
+              <span class="chip work-card__surface"><%= work_preview_label(work) %></span>
+              <% work.stack.first(3).each do |item| %>
+                <span class="chip"><%= item %></span>
+              <% end %>
+            </div>
+            <div class="work-card__actions">
+              <a href="<%= work_path(work.slug) %>" class="button-link">Open case</a>
+              <a href="<%= work.live_url %>" class="button-link">Open live</a>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </section>
+</section>

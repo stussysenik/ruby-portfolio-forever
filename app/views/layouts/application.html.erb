@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= page_title(content_for(:title)) %></title>
+    <meta name="description" content="<%= meta_description(content_for(:meta_description)) %>">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="<%= site_content.fetch("title") %>">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body class="<%= controller_name.dasherize %> <%= action_name.dasherize %>">
+    <div class="site-shell">
+      <aside class="site-rail">
+        <div class="site-rail__group">
+          <a href="/" class="site-wordmark"><%= site_content.fetch("wordmark") %></a>
+          <p class="site-rail__role"><%= profile.role %></p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary">
+          <% nav_items.each do |item| %>
+            <a href="<%= item.fetch("path") %>" class="<%= nav_link_class(item.fetch("path")) %>">
+              <span><%= item.fetch("label") %></span>
+              <span class="site-nav__path"><%= item.fetch("path") %></span>
+            </a>
+          <% end %>
+        </nav>
+
+        <dl class="site-meta">
+          <div>
+            <dt>Base</dt>
+            <dd><%= profile.location %></dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd><%= profile.status %></dd>
+          </div>
+        </dl>
+
+        <div class="site-connections">
+          <% connections.each do |link| %>
+            <a href="<%= link.href %>" <%= "target=\"_blank\" rel=\"noreferrer\"" if absolute_url?(link.href) && !link.href.start_with?("mailto:") %>>
+              <span><%= link.label %></span>
+              <span><%= route_path_from_href(link.href) %></span>
+            </a>
+          <% end %>
+        </div>
+      </aside>
+
+      <div class="site-frame">
+        <header class="site-mobile">
+          <a href="/" class="site-mobile__wordmark"><%= site_content.fetch("wordmark") %></a>
+          <details class="site-mobile__menu">
+            <summary>Menu</summary>
+            <nav aria-label="Mobile">
+              <% nav_items.each do |item| %>
+                <a href="<%= item.fetch("path") %>"><%= item.fetch("label") %></a>
+              <% end %>
+            </nav>
+          </details>
+        </header>
+
+        <main class="page-shell">
+          <%= yield %>
+        </main>
+
+        <footer class="footer-bar">
+          <div class="footer-bar__status">
+            <span class="footer-bar__dot" aria-hidden="true"></span>
+            <span><%= site_content.fetch("status_line") %></span>
+          </div>
+          <div class="footer-bar__edition">
+            <span><%= site_content.fetch("footer_edition") %></span>
+            <a href="/admin">editorial</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

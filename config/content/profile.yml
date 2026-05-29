@@ -1,0 +1,48 @@
+name: Stussy Senik
+legal_name: Mengxuan Zou
+role: Creative technologist and design engineer
+location: Prague, remote-friendly
+status: Available for projects
+email: hello@portfolio-forever.com
+website: https://portfolio-forever.vercel.app
+summary: I build high-signal interfaces for cultural, editorial, and product systems. The work sits at the boundary between brand clarity, frontend craft, and live content infrastructure.
+hero_summary: Building at the intersection of engineering, creative production, and design, with a bias toward direct proof over architecture theater.
+disciplines:
+  - Design engineering
+  - Editorial systems
+  - Interactive prototypes
+  - Front-end architecture
+links:
+  - label: Email
+    href: mailto:hello@portfolio-forever.com
+  - label: GitHub
+    href: https://github.com/stussysenik
+  - label: LinkedIn
+    href: https://linkedin.com/in/mxzou
+  - label: Instagram
+    href: https://instagram.com/mx.zou
+experience:
+  - period: 2024 to present
+    role: Independent design engineer
+    organization: Portfolio Forever
+    summary: Shipping portfolio systems, editorial prototypes, and interaction-heavy product surfaces with an emphasis on clarity and runtime discipline.
+    bullets:
+      - Designed and implemented static-first and Rails-hosted portfolio systems with direct route-level proof surfaces.
+      - Built custom admin and preview ideas around content, flags, and editorial workflows instead of relying on generic CMS chrome.
+      - Used tests and route checks as product contracts whenever a public claim depended on real behavior.
+  - period: 2022 to 2024
+    role: Senior product designer / prototyper
+    organization: Independent collaborations
+    summary: Worked with startups and cultural teams on interface systems, product narratives, and interaction concepts that needed to survive beyond presentation mode.
+    bullets:
+      - Translated strategy into coded prototypes that became implementation baselines.
+      - Created design systems focused on typography, motion restraint, and information hierarchy.
+      - Led critique and iteration loops around product-market storytelling and landing surfaces.
+  - period: 2019 to 2022
+    role: Creative technologist
+    organization: Editorial and brand projects
+    summary: Built campaign sites, interactive showcases, and content-heavy launches where performance and presentation quality mattered equally.
+    bullets:
+      - Shipped responsive frontends with strong narrative pacing and measurable performance constraints.
+      - Produced reusable content primitives for editorial teams and creative direction reviews.
+      - Maintained close collaboration between motion, design, and engineering disciplines.

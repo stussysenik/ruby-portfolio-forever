@@ -1,0 +1,336 @@
+<!-- BEGIN app/views/layouts/application.html.erb
+--><!DOCTYPE html>
+<html>
+  <head>
+    <title>Portfolio | Stussy Senik</title>
+    <meta name="description" content="Employer-facing editorial portfolio for Stussy Senik, rebuilt in Rails around verified work, direct navigation, and file-first editing.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ruby Portfolio Forever">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="p8PDr2Al88VpRKud8unZkVk4lfS6IL-QrFAHHPiXl3LNms_5IgyoYVhLGh_rmThDD9JlGr97cTs5ouUZQnQBAw" />
+    
+
+    
+
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <link rel="stylesheet" href="/assets/application-43786f91.css" data-turbo-track="reload" />
+    <script src="/assets/application-332991a0.js" data-turbo-track="reload" type="module"></script>
+  </head>
+
+  <body class="pages home">
+    <div class="site-shell">
+      <aside class="site-rail">
+        <div class="site-rail__group">
+          <a href="/" class="site-wordmark">STUSSY SENIK</a>
+          <p class="site-rail__role">Creative technologist and design engineer</p>
+        </div>
+
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/" class="site-nav__link site-nav__link--active">
+              <span>Home</span>
+              <span class="site-nav__path">/</span>
+            </a>
+            <a href="/works" class="site-nav__link">
+              <span>Works</span>
+              <span class="site-nav__path">/works</span>
+            </a>
+            <a href="/cv" class="site-nav__link">
+              <span>CV</span>
+              <span class="site-nav__path">/cv</span>
+            </a>
+            <a href="/process" class="site-nav__link">
+              <span>Process</span>
+              <span class="site-nav__path">/process</span>
+            </a>
+            <a href="/blog" class="site-nav__link">
+              <span>Blog</span>
+              <span class="site-nav__path">/blog</span>
+            </a>
+        </nav>
+
+        <dl class="site-meta">
+          <div>
+            <dt>Base</dt>
+            <dd>Prague, remote-friendly</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Available for projects</dd>
+          </div>
+        </dl>
+
+        <div class="site-connections">
+            <a href="mailto:hello@portfolio-forever.com" >
+              <span>Email</span>
+              <span></span>
+            </a>
+            <a href="https://github.com/stussysenik" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>GitHub</span>
+              <span>github.com</span>
+            </a>
+            <a href="https://linkedin.com/in/mxzou" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>LinkedIn</span>
+              <span>linkedin.com</span>
+            </a>
+            <a href="https://instagram.com/mx.zou" target=&quot;_blank&quot; rel=&quot;noreferrer&quot;>
+              <span>Instagram</span>
+              <span>instagram.com</span>
+            </a>
+        </div>
+      </aside>
+
+      <div class="site-frame">
+        <header class="site-mobile">
+          <a href="/" class="site-mobile__wordmark">STUSSY SENIK</a>
+          <details class="site-mobile__menu">
+            <summary>Menu</summary>
+            <nav aria-label="Mobile">
+                <a href="/">Home</a>
+                <a href="/works">Works</a>
+                <a href="/cv">CV</a>
+                <a href="/process">Process</a>
+                <a href="/blog">Blog</a>
+            </nav>
+          </details>
+        </header>
+
+        <main class="page-shell">
+          <!-- BEGIN app/views/pages/home.html.erb
+-->
+<section class="page-stack">
+  <div class="hero-grid section-block">
+    <div class="stack-list">
+      <p class="eyebrow">~/portfolio available</p>
+      <h1 class="page-title">Stussy Senik</h1>
+      <p class="lede">Building at the intersection of engineering, creative production, and design, with a bias toward direct proof over architecture theater.</p>
+
+      <div class="pill-row">
+        <span class="chip">Prague, remote-friendly</span>
+        <span class="chip">Available for projects</span>
+        <span class="chip">11 works indexed</span>
+      </div>
+
+      <div class="button-row">
+        <a href="/works" class="button-link button-link--primary">Open works</a>
+        <a href="/cv" class="button-link">Open CV</a>
+        <a href="/process" class="button-link">Open process</a>
+      </div>
+    </div>
+
+    <aside class="proof-panel" data-controller="proof-panel">
+      <p class="eyebrow">Proof surface</p>
+      <div class="proof-panel__tabs">
+        <button type="button" data-proof-panel-target="tab" data-panel="donut" data-action="proof-panel#switch">ASCII donut</button>
+        <button type="button" data-proof-panel-target="tab" data-panel="source" data-action="proof-panel#switch">YAML source</button>
+      </div>
+
+      <pre data-proof-panel-target="panel" data-panel="donut">LOADING DONUT...
+
+     @@@@@@@
+ @@@@       @@@@
+@@@             @@@
+@@     .-&quot;&quot;&quot;-.     @@
+@@    .&#39;  .-.  &#39;.    @@
+@@   /   (   )   \   @@
+ @@  |    &#39;-&#39;    |  @@
+  @@@ \         / @@@
+    @@@@&#39;.___.&#39;@@@@
+       @@@@@@@
+
+drag / rotate / orbit</pre>
+      <pre data-proof-panel-target="panel" data-panel="source">---
+slug: curate-your-own-network
+title: mymind.com clone
+year: &#39;2026.01&#39;
+summary: A personal curation tool for collecting references, fragments, and internet
+  residue without killing the pleasure of browsing.
+preview_video:
+</pre>
+    </aside>
+  </div>
+
+  <div class="split-grid">
+    <section class="panel">
+      <p class="eyebrow">Selected works</p>
+      <table class="works-ledger--colorful">
+        <thead>
+          <tr>
+            <th colspan="3"><span style="color: var(--accent); margin-right: 0.4rem;">◆</span> SELECTED WORKS <span style="color: var(--text-muted); margin-left: 0.4rem;">[4]</span></th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr style="--row-bg: #c65d21; --row-text: #f7f4ee;">
+              <td class="work-row__date">2026.01</td>
+              <td class="work-row__main">
+                <strong><a href="/works/curate-your-own-network">mymind.com clone</a></strong>
+                <span>Personal software · Still preview</span>
+              </td>
+              <td class="work-row__actions">
+                <a href="/works/curate-your-own-network">Case</a>
+                <a href="https://curate-your-own-network.stussysenik.com">Live ↗</a>
+              </td>
+            </tr>
+            <tr style="--row-bg: #8a8f96; --row-text: #f7f4ee;">
+              <td class="work-row__date">2026.01</td>
+              <td class="work-row__main">
+                <strong><a href="/works/ipod-emulator">iPod emulator</a></strong>
+                <span>Interface study · Video preview</span>
+              </td>
+              <td class="work-row__actions">
+                <a href="/works/ipod-emulator">Case</a>
+                <a href="https://ipod-music.vercel.app">Live ↗</a>
+              </td>
+            </tr>
+            <tr style="--row-bg: #0d8f95; --row-text: #f7f4ee;">
+              <td class="work-row__date">2026.01</td>
+              <td class="work-row__main">
+                <strong><a href="/works/spinning-wheel-filter">spinning wheel AR face filter lottery</a></strong>
+                <span>AR/XR experiment · Video preview</span>
+              </td>
+              <td class="work-row__actions">
+                <a href="/works/spinning-wheel-filter">Case</a>
+                <a href="https://spinning-wheel-filter.vercel.app">Live ↗</a>
+              </td>
+            </tr>
+            <tr style="--row-bg: #a57c18; --row-text: #f7f4ee;">
+              <td class="work-row__date">2025.12</td>
+              <td class="work-row__main">
+                <strong><a href="/works/typewriter">typewriter that doesn&#39;t delete, or can&#39;t go back</a></strong>
+                <span>Writing tool · Video preview</span>
+              </td>
+              <td class="work-row__actions">
+                <a href="/works/typewriter">Case</a>
+                <a href="https://clean-writer.mxzou.com/">Live ↗</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <aside class="note-panel">
+      <p class="eyebrow">Current frame</p>
+      <h2 class="section-title">Finished enough to submit, simple enough to edit.</h2>
+        <p class="section-copy">The primary route set stays intentionally narrow: home, works, CV, process, plus a small file-backed blog and this editorial page.</p>
+        <p class="section-copy">Every public claim here is meant to be traceable back to the prior portfolio repo, the reference deployments reviewed on April 20, 2026, or the OpenSpec change documents in this repo.</p>
+        <p class="section-copy">Core updates are low-friction now: change YAML for profile or works, add a markdown file for a note, and the routes update without rebuilding an admin stack first.</p>
+        <p class="section-copy">Secondary routes now exist as supporting surfaces, but they stay outside the main rail so the employer-facing hierarchy remains intact.</p>
+      <div class="button-row">
+        <a href="/blog" class="button-link">Open blog</a>
+        <a href="/admin" class="button-link">Open editorial</a>
+      </div>
+      <div class="secondary-route-list">
+          <a href="/terminal" class="secondary-route-list__link">
+            <span>Terminal</span>
+            <span>/terminal</span>
+          </a>
+          <a href="/academia" class="secondary-route-list__link">
+            <span>Academia</span>
+            <span>/academia</span>
+          </a>
+          <a href="/likes" class="secondary-route-list__link">
+            <span>Likes</span>
+            <span>/likes</span>
+          </a>
+          <a href="/gifts" class="secondary-route-list__link">
+            <span>Gifts</span>
+            <span>/gifts</span>
+          </a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section-block page-stack">
+    <div>
+      <p class="eyebrow">Live proof</p>
+      <h2 class="section-title">Selected surfaces stay visible.</h2>
+      <p class="section-copy">The first pass keeps the index readable and still shows the work running wherever there is real preview media.</p>
+    </div>
+
+    <div class="work-grid">
+        <article class="work-card work-card--showcase">
+          <div class="work-card__media work-card__media--showcase" style="background: color-mix(in srgb, #c65d21 18%, white 82%);">
+              <img src="/previews/curate-your-own-network.png" alt="mymind.com clone preview">
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">2026.01 · Personal software</p>
+            <h3 class="card-title">mymind.com clone</h3>
+            <p class="section-copy">Keeps the portfolio honest about range: product thinking, editorial tone, and a small tool that is already live.</p>
+            <div class="work-card__stack">
+              <span class="chip work-card__surface">Still preview</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Svelte</span>
+                <span class="chip">Curation</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/curate-your-own-network" class="button-link">Open case</a>
+              <a href="https://curate-your-own-network.stussysenik.com" class="button-link">Open live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card work-card--showcase">
+          <div class="work-card__media work-card__media--showcase" style="background: color-mix(in srgb, #8a8f96 18%, white 82%);">
+              <video src="/videos/ipod-emulator.mp4" poster="/previews/ipod-emulator.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">2026.01 · Interface study</p>
+            <h3 class="card-title">iPod emulator</h3>
+            <p class="section-copy">Strong showcase behavior for the home and works routes because the motion and interaction read immediately.</p>
+            <div class="work-card__stack">
+              <span class="chip work-card__surface">Video preview</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">WebGL</span>
+                <span class="chip">Interaction</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/ipod-emulator" class="button-link">Open case</a>
+              <a href="https://ipod-music.vercel.app" class="button-link">Open live</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-card work-card--showcase">
+          <div class="work-card__media work-card__media--showcase" style="background: color-mix(in srgb, #0d8f95 18%, white 82%);">
+              <video src="/videos/spinning-wheel-ar-face-filter-lottery.mp4" poster="/previews/spinning-wheel-ar-face-filter-lottery.png" autoplay muted loop playsinline></video>
+          </div>
+          <div class="work-card__body">
+            <p class="eyebrow">2026.01 · AR/XR experiment</p>
+            <h3 class="card-title">spinning wheel AR face filter lottery</h3>
+            <p class="section-copy">Carries the more energetic reference behavior without turning the whole site into a novelty surface.</p>
+            <div class="work-card__stack">
+              <span class="chip work-card__surface">Video preview</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">AR</span>
+                <span class="chip">Realtime</span>
+            </div>
+            <div class="work-card__actions">
+              <a href="/works/spinning-wheel-filter" class="button-link">Open case</a>
+              <a href="https://spinning-wheel-filter.vercel.app" class="button-link">Open live</a>
+            </div>
+          </div>
+        </article>
+    </div>
+  </section>
+</section>
+<!-- END app/views/pages/home.html.erb -->
+        </main>
+
+        <footer class="footer-bar">
+          <div class="footer-bar__status">
+            <span class="footer-bar__dot" aria-hidden="true"></span>
+            <span>employer-facing routes live</span>
+          </div>
+          <div class="footer-bar__edition">
+            <span>made in prague / remote-friendly</span>
+            <a href="/admin">editorial</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
+<!-- END app/views/layouts/application.html.erb -->

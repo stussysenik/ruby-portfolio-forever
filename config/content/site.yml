@@ -1,0 +1,53 @@
+title: Ruby Portfolio Forever
+name: Stussy Senik
+wordmark: STUSSY SENIK
+description: Employer-facing editorial portfolio for Stussy Senik, rebuilt in Rails around verified work, direct navigation, and file-first editing.
+eyebrow: "~/portfolio available"
+status_line: employer-facing routes live
+footer_edition: made in prague / remote-friendly
+ascii_donut: |2-
+  LOADING DONUT...
+
+       @@@@@@@
+   @@@@       @@@@
+  @@@             @@@
+  @@     .-"""-.     @@
+  @@    .'  .-.  '.    @@
+  @@   /   (   )   \   @@
+   @@  |    '-'    |  @@
+    @@@ \         / @@@
+      @@@@'.___.'@@@@
+         @@@@@@@
+
+  drag / rotate / orbit
+nav:
+  - label: Home
+    path: /
+  - label: Works
+    path: /works
+  - label: CV
+    path: /cv
+  - label: Process
+    path: /process
+  - label: Blog
+    path: /blog
+secondary_routes:
+  - label: Terminal
+    path: /terminal
+    description: Command-surface navigation for the portfolio.
+  - label: Academia
+    path: /academia
+    description: Research and rebuilds carried over from the legacy site.
+  - label: Likes
+    path: /likes
+    description: Ongoing interests, tools, and habits behind the work.
+  - label: Gifts
+    path: /gifts
+    description: A small exchange route preserved from the broader portfolio.
+home_note:
+  title: Finished enough to submit, simple enough to edit.
+  body:
+    - "The primary route set stays intentionally narrow: home, works, CV, process, plus a small file-backed blog and this editorial page."
+    - "Every public claim here is meant to be traceable back to the prior portfolio repo, the reference deployments reviewed on April 20, 2026, or the OpenSpec change documents in this repo."
+    - "Core updates are low-friction now: change YAML for profile or works, add a markdown file for a note, and the routes update without rebuilding an admin stack first."
+    - "Secondary routes now exist as supporting surfaces, but they stay outside the main rail so the employer-facing hierarchy remains intact."
