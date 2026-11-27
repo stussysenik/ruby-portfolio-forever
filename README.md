@@ -1,49 +1,30 @@
 # Ruby Portfolio Forever
 
-Employer-facing editorial portfolio rebuilt in Rails.
+An employer-facing portfolio rendered by Rails straight from YAML and markdown files.
 
-## Stack
+**Reviewed 2026-11-27** · 2026-05-29 → 2026-05-29 · 1 commit
 
-- Rails 8.1 on `mise` Ruby `3.3.6`
-- server-rendered ERB routes
-- file-backed editorial content in `config/content` and `content/posts`
-- preview media copied from the previous Astro portfolio
+- **What it is** — A Rails 8.1 editorial portfolio with server-rendered ERB routes for work, CV, process, blog and admin.
+- **Focus** — Keeping an editorial site editable in plain text without a CMS.
+- **Learning outcome** — Add a case study or post by editing a file or running one scaffold task.
+- **Innovation** — Content lives in `config/content` YAML and `content/posts/*.md`, so the repository itself is the editorial store and Rails renders it directly.
+- **Build** — one-day build, 1 commit
 
-## Routes
+## Screenshots / evidence
 
-- `/`
-- `/works`
-- `/cv`
-- `/process`
-- `/blog`
-- `/admin`
+![Portfolio home](public/screenshots/home.png)
+Home page captured from the Rails portfolio; `works.png` and `cv.png` sit beside it.
 
 ## Run
 
 ```bash
 mise exec ruby@3.3.6 -- bin/setup
 mise exec ruby@3.3.6 -- bin/dev
-```
-
-## Edit Content
-
-- profile, nav, footer, home copy: `config/content/site.yml` and `config/content/profile.yml`
-- works: `config/content/works.yml`
-- process: `config/content/process.yml`
-- blog posts: `content/posts/*.md`
-
-To scaffold a new post:
-
-```bash
 mise exec ruby@3.3.6 -- bin/rails content:new_post[my-new-note]
 ```
 
-## Provenance
+## Details
 
-See:
-
-- `docs/content-provenance.md`
-- `docs/reference-superset.md`
-- `docs/platform-track.md`
-
-The old Sanity Studio config is still available at `~/Desktop/portfolio-forever/sanity.config.ts`, but it is not embedded into this Rails app yet.
+- Ruby is pinned to 3.3.6 through mise; the stack is Rails 8.1 with server-rendered ERB.
+- The old Sanity Studio config remains at `~/Desktop/portfolio-forever/sanity.config.ts` but is not embedded here.
+- Provenance and platform notes live in `docs/content-provenance.md`, `docs/reference-superset.md` and `docs/platform-track.md`.
